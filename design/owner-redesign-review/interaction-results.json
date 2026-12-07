@@ -1,0 +1,208 @@
+{
+  "browserVersion": "156.0.8078.79",
+  "base": "http://127.0.0.1:4173/portfolio_web/",
+  "results": [
+    {
+      "name": "home renders overview automatically while deferring full-detail geometry",
+      "status": "passed"
+    },
+    {
+      "name": "keyboard skip link and research CTA move focus",
+      "status": "passed"
+    },
+    {
+      "name": "original character interaction, pause and reduced-motion behavior",
+      "status": "passed"
+    },
+    {
+      "name": "academic mode persists and suppresses exhibits",
+      "status": "passed"
+    },
+    {
+      "name": "theme switching persists",
+      "status": "passed"
+    },
+    {
+      "name": "project filter and hash reload",
+      "status": "passed"
+    },
+    {
+      "name": "photography lightbox, keyboard traversal and closing",
+      "status": "passed"
+    },
+    {
+      "name": "music panel opens and playback or outbound fallback works",
+      "status": "passed"
+    },
+    {
+      "name": "contact email fallback is available",
+      "status": "passed"
+    },
+    {
+      "name": "desktop interactions have no runtime errors",
+      "status": "passed"
+    },
+    {
+      "name": "mobile drawer navigation and touch character interaction",
+      "status": "passed"
+    },
+    {
+      "name": "progressive fly anatomy, keyboard camera, orbit and isolation",
+      "status": "passed"
+    },
+    {
+      "name": "touch anatomy pinch zoom",
+      "status": "passed"
+    },
+    {
+      "name": "2D anatomy fallback when WebGL context is unavailable",
+      "status": "passed"
+    },
+    {
+      "name": "ChessFly chapters, parameter adjustment and reset",
+      "status": "passed"
+    },
+    {
+      "name": "NeuroOS module navigation",
+      "status": "passed"
+    },
+    {
+      "name": "ConnectomeTwin reconstruction comparison",
+      "status": "passed"
+    },
+    {
+      "name": "AQA pose model and phase controls",
+      "status": "passed"
+    },
+    {
+      "name": "HPO budget and run-method comparison",
+      "status": "passed"
+    },
+    {
+      "name": "defensive evidence matrix profile, subset and metric",
+      "status": "passed"
+    },
+    {
+      "name": "research interactions have no runtime errors",
+      "status": "passed"
+    }
+  ],
+  "timing": {
+    "initialHome": {
+      "navigation": {
+        "domContentLoadedMs": 144,
+        "loadMs": 146
+      },
+      "resources": [
+        {
+          "path": "/portfolio_web/assets/newsreader-latin-400-normal-BFBkh4jY.woff2",
+          "transferSize": 22780
+        },
+        {
+          "path": "/portfolio_web/assets/inter-latin-400-normal-C38fXH4l.woff2",
+          "transferSize": 23964
+        },
+        {
+          "path": "/portfolio_web/assets/index-j7XnWZ4Q.js",
+          "transferSize": 84409
+        },
+        {
+          "path": "/portfolio_web/assets/index-CxOnWFm0.css",
+          "transferSize": 8339
+        },
+        {
+          "path": "/portfolio_web/assets/Home-Byo3iJ0y.js",
+          "transferSize": 1942
+        },
+        {
+          "path": "/portfolio_web/assets/index-BXrvbZdT.js",
+          "transferSize": 3081
+        },
+        {
+          "path": "/portfolio_web/assets/catalog-C7SxMPZO.js",
+          "transferSize": 10159
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-down-B4UnqLkb.js",
+          "transferSize": 638
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-up-right-DVZxxbOD.js",
+          "transferSize": 640
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-right-C1ter45S.js",
+          "transferSize": 638
+        },
+        {
+          "path": "/portfolio_web/assets/Home-HS7Pfsbm.css",
+          "transferSize": 2190
+        },
+        {
+          "path": "/portfolio_web/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2",
+          "transferSize": 22132
+        },
+        {
+          "path": "/portfolio_web/assets/MusicPlayer-CIZgvTgq.js",
+          "transferSize": 3760
+        },
+        {
+          "path": "/portfolio_web/favicon.svg",
+          "transferSize": 533
+        },
+        {
+          "path": "/portfolio_web/assets/FlyAnatomy-CipS27bd.js",
+          "transferSize": 8841
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-left-DKO61xW6.js",
+          "transferSize": 638
+        },
+        {
+          "path": "/portfolio_web/assets/FlyAnatomy-CAlrv21j.css",
+          "transferSize": 1933
+        },
+        {
+          "path": "/portfolio_web/assets/LivingLandscape-B25ZdH48.js",
+          "transferSize": 1243
+        },
+        {
+          "path": "/portfolio_web/assets/LivingLandscape-CLq1YfMv.css",
+          "transferSize": 2022
+        },
+        {
+          "path": "/portfolio_web/research/flywire-783/overview.webp",
+          "transferSize": 178496
+        },
+        {
+          "path": "/portfolio_web/research/flywire-783/metadata.json",
+          "transferSize": 10687
+        },
+        {
+          "path": "/portfolio_web/research/flywire-783/flywire-783-overview.ctsk",
+          "transferSize": 1766165
+        },
+        {
+          "path": "/portfolio_web/assets/inter-latin-600-normal-LgqL8muc.woff2",
+          "transferSize": 24752
+        },
+        {
+          "path": "/portfolio_web/art/field-notes-mountains.webp",
+          "transferSize": 287990
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "/workspace/shared/portfolio-immersive-final/landscape-desktop.png",
+    "/workspace/shared/portfolio-immersive-final/academic-mode-desktop.png",
+    "/workspace/shared/portfolio-immersive-final/landscape-mobile.png",
+    "/workspace/shared/portfolio-immersive-final/fly-anatomy-desktop.png",
+    "/workspace/shared/portfolio-immersive-final/fly-anatomy-isolated.png",
+    "/workspace/shared/portfolio-immersive-final/fly-anatomy-mobile.png",
+    "/workspace/shared/portfolio-immersive-final/fly-anatomy-fallback.png",
+    "/workspace/shared/portfolio-immersive-final/chessfly-wiring.png",
+    "/workspace/shared/portfolio-immersive-final/hpo-benchmark.png",
+    "/workspace/shared/portfolio-immersive-final/defensive-aggregate-matrix.png"
+  ]
+}

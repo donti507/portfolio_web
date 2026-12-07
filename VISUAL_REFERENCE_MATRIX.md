@@ -22,3 +22,7 @@ The following earlier Stitch previews were inspected individually in a contact s
 | `index-reference.webp` | Large research introduction and unequal project columns with discipline filters. | Maintain a curated project index and filter state, with editorial rows that leave room for scientific summaries. Check mobile reflow and query persistence. |
 | `physics-residual-aqa-reference.webp` | Editorial result summary, aligned error metrics and a horizontal phase rail. | Show a labeled pose-method diagram and expose measured phase comparisons separately. Verify units and phase controls. |
 | `zen-os-reference.webp` | Title and trust sidebar above a product workspace illustration with round metrics. | Present a distinguishable methods study grounded in the documented coordinator workflow. Verify the interaction and omit unsupported telemetry. |
+
+## Owner rejection checkpoint
+
+The Android rejection is recorded as a negative example in [OWNER_VISUAL_REJECTION.md](OWNER_VISUAL_REJECTION.md). The actual image was absent; the written description identifies long text, a blue call to action, and below-the-fold procedural art. The new captures show the actual fly atlas immediately within the first viewport. No positive-reference screenshot comparison was completed. Deployment evidence and final local captures are in [OWNER_REDESIGN_REPORT.md](OWNER_REDESIGN_REPORT.md).
