@@ -1,0 +1,22 @@
+:root{--creative-accent:#a33c32}
+.yad-kinetic{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+.yad-kinetic span{display:inline-block;white-space:pre;transition:transform .35s cubic-bezier(.2,1.7,.5,1),color .2s}
+.yad-kinetic span:hover{transform:translateY(-.15em) rotate(-5deg);color:var(--creative-accent)}
+main button,header button,main a,header a{transition:transform .22s cubic-bezier(.2,1.5,.5,1),background-color .2s,color .2s}
+main button:active,header button:active,main a:active{transform:scale(.94)}
+main a:focus-visible,main button:focus-visible{outline:2px solid #a33c32;outline-offset:4px}
+header nav a{position:relative;text-decoration:none}
+header nav a:after{content:'';position:absolute;bottom:2px;left:0;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+header nav a:hover:after,header nav a[aria-current=page]:after{transform:scaleX(1)}
+.yad-impact{position:fixed;pointer-events:none;z-index:100;left:var(--x);top:var(--y);width:12px;height:12px;border:2px solid #b74939;border-radius:50%;animation:yad-impact .48s ease-out forwards}
+@keyframes yad-impact{from{transform:translate(-50%,-50%) scale(.3);opacity:.9}to{transform:translate(-50%,-50%) scale(7);opacity:0}}
+.yad-exhibit{margin:0 auto 3rem;max-width:1120px;background:#242d31;color:#f5f2eb;padding:clamp(16px,4vw,48px);border-radius:4px}
+.yad-exhibit h2{font:400 clamp(2rem,4vw,3.8rem)/1.1 Georgia,serif;color:inherit}
+.yad-exhibit p{color:#d1dddd}
+.yad-exhibit canvas{width:100%;height:clamp(260px,40vw,480px);display:block;touch-action:none}
+.yad-exhibit button{border:1px solid #839b9b;padding:8px 14px;color:inherit;background:transparent}
+.yad-exhibit button[aria-pressed=true]{background:#b9e2df;color:#172528}
+.yad-exhibit input{accent-color:#83d2ca;width:100%}
+.yad-exhibit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center}
+@media(max-width:700px){.yad-exhibit-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.yad-kinetic span,main button,header button,main a,header a,header nav a:after{transition:none!important;transform:none!important}.yad-impact{display:none}}
