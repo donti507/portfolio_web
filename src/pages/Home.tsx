@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Button, CitationCard, SectionHeading, StatTile, label, panel } from '../components/ui';
 import { cv, email } from '../components/Shell';
 import { projectBySlug } from '../data/catalog';
+import LivingLandscape from '../components/LivingLandscape';
 import ScientificHero from '../components/ScientificHero';
 import { home, person, publications, researchInterests } from '../data/site';
 
@@ -38,6 +39,7 @@ export default function Home() {
     <section className={panel + ' p-5'}><SectionHeading>Now, Nov 2026</SectionHeading>
       <ul className="list-disc space-y-2 pl-5">{home.now.map(item => <li key={item}>{item}</li>)}</ul>
     </section>
+    <LivingLandscape />
     <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-tint p-5">
       <h2>Working on something related? I'd like to hear about it.</h2>
       <div className="flex gap-2"><Button href={email} variant="primary">Email</Button><Button to="/cv">CV</Button></div>
