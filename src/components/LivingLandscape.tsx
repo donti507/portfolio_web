@@ -18,16 +18,19 @@ export default function LivingLandscape() {
   return <section className="field-notes" ref={panel} data-playing={visible && !paused} data-greeted={greeted}
     aria-labelledby="field-notes-title"
     onPointerMove={event => {
-      if (event.pointerType === 'touch' || paused) return;
+      if (paused || (event.pointerType === 'touch' && !event.isPrimary)) return;
       const bounds = event.currentTarget.getBoundingClientRect();
       event.currentTarget.style.setProperty('--scene-x', `${((event.clientX - bounds.left) / bounds.width - .5) * 12}px`);
     }}
-    onPointerLeave={event => event.currentTarget.style.removeProperty('--scene-x')}>
+    onPointerLeave={event => event.currentTarget.style.removeProperty('--scene-x')}
+    onPointerCancel={event => event.currentTarget.style.removeProperty('--scene-x')}>
     <picture className="field-notes-land">
       <source media="(max-width: 700px)" srcSet={asset('art/field-notes-mountains-small.webp')} />
       <img src={asset('art/field-notes-mountains.webp')} alt="" loading="lazy" decoding="async" width="1536" height="1024" />
     </picture>
     <div className="field-notes-mist" aria-hidden="true" />
+    <div className="field-notes-clouds" aria-hidden="true"><i /><i /></div>
+    <div className="field-notes-canopy" aria-hidden="true" />
     <div className="field-notes-copy">
       <div className="field-notes-kicker">Field notes</div>
       <h2 id="field-notes-title">A moment in the mountains</h2>

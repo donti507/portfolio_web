@@ -45,3 +45,22 @@
   .field-notes-copy { width: 100%; max-width: none; background: linear-gradient(112deg, #f7e6c6d9, #f0d7b17d 76%, transparent); }
   .field-notes .field-notes-copy h2 { max-width: 8em; }
 }
+
+.field-notes-clouds, .field-notes-canopy { position: absolute; inset: 0; pointer-events: none; }
+.field-notes-clouds { z-index: -2; overflow: hidden; }
+.field-notes-clouds i { position: absolute; top: 43%; left: 16%; width: 52%; height: 7%; border-radius: 50%; background: #e9dac7; opacity: .46; filter: blur(1rem); animation: sky-drift 17s alternate ease-in-out infinite; }
+.field-notes-clouds i + i { top: 62%; left: 36%; width: 42%; animation-delay: -7s; animation-direction: alternate-reverse; }
+.field-notes-canopy {
+  z-index: -2;
+  background: url("../../public/art/field-notes-mountains.webp") center 54% / cover no-repeat;
+  clip-path: polygon(76% 0, 100% 0, 100% 41%, 96% 29%, 91% 25%, 93% 16%, 80% 8%);
+  scale: 1.03;
+  transform-origin: 100% 4%;
+  animation: canopy-wind 6s ease-in-out infinite;
+}
+.field-notes[data-playing="false"] :is(.field-notes-clouds i, .field-notes-canopy) { animation-play-state: paused; }
+@keyframes sky-drift { to { translate: 25% 7%; scale: 1.26 .86; opacity: .67; } }
+@keyframes canopy-wind { 50% { rotate: .23deg; } }
+@media (max-width: 700px) {
+  .field-notes-canopy { background-position: 64% center; background-image: url("../../public/art/field-notes-mountains-small.webp"); }
+}

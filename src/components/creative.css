@@ -32,3 +32,30 @@
     to { transform: translate(-50%, -50%) scale(6); opacity: 0; }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .yad-impact::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    background: radial-gradient(circle, currentColor 14%, transparent 16%) 0 0 / 3px 3px;
+    color: #df8375;
+    mask-image: radial-gradient(circle, transparent 24%, #000 40% 62%, transparent 75%);
+  }
+  .yad-impact::after {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 1px;
+    top: 50%;
+    left: 54%;
+    background: #e68e7e;
+    transform: rotate(-27deg);
+    transform-origin: left center;
+    animation: yad-impact-cut .39s ease-out both;
+  }
+  @keyframes yad-impact-cut {
+    from { opacity: .8; scale: .35 1; }
+    to { opacity: 0; scale: 1.65 1; }
+  }
+}

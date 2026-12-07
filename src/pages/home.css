@@ -44,3 +44,36 @@
   .home-name { font-size: clamp(2.75rem, 11vw, 4.5rem); }
   .home-reading { grid-template-columns: 1fr; }
 }
+
+main:has(.home-exhibit-intro) { max-width: none; padding-top: 0; }
+.home-editorial:has(.home-exhibit-intro) > :is(.fly-anatomy, .home-viewer-load) {
+  margin-inline: calc((100% - 100vw) / 2);
+}
+body:has(.home-exhibit-intro) { overflow-x: clip; }
+.fly-anatomy--immersive .fly-anatomy-stage { border: 0; background: #101923; }
+.fly-anatomy--immersive .fly-anatomy-heading { position: absolute; inset: auto 0 0; z-index: 3; align-items: end; pointer-events: none; }
+.fly-anatomy--immersive .fly-anatomy-heading h2 { font-size: clamp(1.25rem, 3vw, 2rem); }
+.fly-anatomy--immersive .fly-anatomy-heading a { pointer-events: auto; }
+.fly-anatomy--immersive .fly-anatomy-legend { padding-bottom: 5rem; border-top: 0; background: #101923; }
+.fly-anatomy--immersive .fly-anatomy-viewport { height: clamp(19rem, 53svh, 36rem); background-size: 4rem 4rem; }
+.home-exhibit-intro { position: relative; z-index: 1; width: min(100% - 2rem, 72.5rem); margin-inline: auto; padding-top: clamp(1.55rem, 4vw, 3.35rem); }
+.home-exhibit-intro .home-kicker { color: #a4c6cd; }
+.home-exhibit-intro .home-kicker > span { background: #f3a093; }
+.home-exhibit-intro .home-name { color: #f5eee4; font-size: clamp(2.95rem, 7.85vw, 7.15rem); }
+.home-exhibit-intro .home-surname { color: #f2a28f; }
+.home-exhibit-question { font-size: clamp(.85rem, 2vw, 1.15rem); color: #bfd0d3; }
+.home-viewer-load:has(.home-exhibit-intro) { display: block; min-height: 65svh; background: #101923; }
+.home-viewer-load > p { text-align: center; margin-top: 6rem; }
+.fly-anatomy-orbit { position: absolute; inset: auto 1rem 2rem auto; display: grid; place-items: center; min-width: 46px; min-height: 46px; border-radius: 50%; border: 1px solid #6b9aa7; color: #d3f0f3; background: #142531; }
+.fly-anatomy--immersive .fly-anatomy-coordinate { left: 1rem; right: auto; }
+.anatomy-chapters { background: #101923; color: #b7cfd5; padding: 0 clamp(1rem, 5vw, 4rem) 1rem; border-top: 1px solid #35535d; }
+.anatomy-chapters > div { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
+.anatomy-chapters button { min-height: 44px; padding: 0 .22rem; font-size: clamp(.68rem, 2vw, .89rem); border-top: 2px solid transparent; }
+.anatomy-chapters button span { color: #ed9987; margin-right: .25rem; font-family: var(--font-mono); }
+.anatomy-chapters button[aria-pressed="true"] { border-color: #ed9987; color: white; }
+.anatomy-chapters p { font-size: .79rem; }
+.home-quicklinks { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: flex-end; margin-top: 1rem; }
+@media (max-width: 650px) {
+  .home-exhibit-intro .home-name { font-size: clamp(2.65rem, 11vw, 4.2rem); }
+  .fly-anatomy--immersive .fly-anatomy-viewport { height: clamp(19rem, 43svh, 26rem); }
+}

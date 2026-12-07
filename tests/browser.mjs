@@ -16,6 +16,8 @@ const viewports = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'tablet', width: 768, height: 1024, touch: true },
   { name: 'mobile', width: 390, height: 844, touch: true, mobile: true },
+  { name: 'android-360', width: 360, height: 800, touch: true, mobile: true },
+  { name: 'android-412', width: 412, height: 915, touch: true, mobile: true },
 ];
 const websiteRoutes = ['/', '/research', '/projects', '/cv', '/about', '/photography', '/contact'];
 const researchRoutes = [
@@ -161,8 +163,9 @@ async function smoke(profile) {
 async function primaryInteractions() {
   const { page, context, issues } = await createPage(viewports[0]);
   try {
-    await check('home renders without fetching anatomical geometry before activation', async () => {
+    await check('home renders overview automatically while deferring full-detail geometry', async () => {
       await go(page, '/');
+      await page.locator('.fly-anatomy-canvas--ready').waitFor();
       const sizes = await page.evaluate(() => ({
         navigation: performance.getEntriesByType('navigation').map(entry => ({
           domContentLoadedMs: Math.round(entry.domContentLoadedEventEnd),
@@ -173,7 +176,7 @@ async function primaryInteractions() {
           transferSize: entry.transferSize,
         })),
       }));
-      assert.equal(sizes.resources.some(entry => /\.(ctsk|bin)$/.test(entry.path)), false);
+      assert.equal(sizes.resources.filter(entry => /\.ctsk$/.test(entry.path)).length, 1);
       timing.initialHome = sizes;
     });
     await check('keyboard skip link and research CTA move focus', async () => {
@@ -297,7 +300,6 @@ async function mobileInteractions() {
 
 async function openAnatomy(page) {
   await go(page, '/');
-  await page.getByRole('button', { name: 'Explore the circuit' }).click();
   const canvas = page.locator('.fly-anatomy-canvas--ready');
   await canvas.waitFor({ timeout: 25000 });
   return canvas;
@@ -308,6 +310,7 @@ async function anatomyInteractions() {
   try {
     await check('progressive fly anatomy, keyboard camera, orbit and isolation', async () => {
       const canvas = await openAnatomy(page);
+      await page.getByRole('button', { name: 'Pause orbit' }).click();
       const captureCanvas = () => canvas.screenshot({ animations: 'disabled' });
       await capture(page, 'fly-anatomy-desktop', canvas);
       const staticView = await captureCanvas();
@@ -326,6 +329,8 @@ async function anatomyInteractions() {
       await page.getByRole('button', { name: 'Play orbit' }).click();
       await page.getByRole('button', { name: 'Pause orbit' }).click();
       await page.getByRole('button', { name: 'Play orbit' }).waitFor();
+      await page.getByRole('group', { name: 'Scientific chapters' }).getByRole('button', { name: 'Heading cells' }).click();
+      await page.getByText('EPG cells carry a representation of heading.').waitFor();
       await page.getByRole('group', { name: 'Cell family' }).getByRole('button', { name: 'EPG', exact: true }).click();
       const neurons = page.getByRole('combobox', { name: 'Neuron', exact: true });
       const firstNeuron = await neurons.locator('option:not([value="-1"])').first().getAttribute('value');

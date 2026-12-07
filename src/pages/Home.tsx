@@ -26,30 +26,32 @@ function KineticName() {
 export default function Home() {
   const { mode } = useExperience();
   const figure = projectBySlug('fly-connectome')?.figures?.[0];
+  const intro = <div className="home-exhibit-intro">
+    <p className="home-kicker"><span /> NeuroAI · Connectomics</p>
+    <KineticName />
+    <p className="home-exhibit-question">Explore the wiring of the fly’s compass.</p>
+  </div>;
   return <div className="home-editorial">
-    <section className="home-intro" aria-label="Introduction">
+    {mode === 'experience' ? <Suspense fallback={<div className="home-viewer-load">{intro}<p role="status">Loading fly anatomy…</p></div>}>
+      <FlyAnatomy compact intro={intro} />
+    </Suspense> : <section className="home-intro" aria-label="Introduction">
       <div>
         <p className="home-kicker"><span /> NeuroAI · Connectomics · Computing</p>
         <KineticName />
         <p className="home-question">{home.heroTitle}</p>
       </div>
-      <div className="home-affiliation">
-        <p>{education[0].school}<br /><span>{education[0].degree} · {person.location}</span></p>
-        <div className="home-actions">
-          <button type="button" className="home-primary impact-action" onClick={() => {
-            const target = document.getElementById('featured-research');
-            target?.scrollIntoView();
-            target?.focus({ preventScroll: true });
-          }}>Explore research <ArrowDown size={16} /></button>
-          {cv ? <a href={cv} className="home-link">Download CV <ArrowUpRight size={16} /></a>
-            : <Link to="/cv" className="home-link">View CV <ArrowUpRight size={16} /></Link>}
-        </div>
-      </div>
-    </section>
-
-    {mode === 'experience' ? <Suspense fallback={<div className="home-viewer-load" role="status">Loading fly anatomy…</div>}>
-      <FlyAnatomy compact />
-    </Suspense> : figure && <Figure figure={figure} priority />}
+      <p className="text-muted">{education[0].school}<br />{education[0].degree} · {person.location}</p>
+    </section>}
+    {mode === 'academic' && figure && <Figure figure={figure} priority />}
+    <nav className="home-quicklinks" aria-label="Homepage sections">
+      <button type="button" className="home-link impact-action" onClick={() => {
+        const target = document.getElementById('featured-research');
+        target?.scrollIntoView();
+        target?.focus({ preventScroll: true });
+      }}>Explore research <ArrowDown size={16} /></button>
+      {cv ? <a href={cv} className="home-link">Download CV <ArrowUpRight size={16} /></a>
+        : <Link to="/cv" className="home-link">View CV <ArrowUpRight size={16} /></Link>}
+    </nav>
 
     <section id="featured-research" className="home-section" tabIndex={-1}>
       <div className="home-section-title">

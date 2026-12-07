@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, CirclePause, CirclePlay, Minus, Plus, RotateCcw } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type PointerEvent } from 'react';
 import { anatomyAsset, readGeometry, readMetadata, readPartners, type AnatomyMetadata, type Geometry, type Level, type ModelPartners } from './geometry';
 import { createRenderer, initialCamera, type AnatomyFilter, type Camera, type Renderer } from './renderer';
 import './anatomy.css';
@@ -21,9 +21,10 @@ interface Props {
   compact?: boolean;
   title?: string;
   className?: string;
+  intro?: ReactNode;
 }
 
-export default function FlyAnatomy({ compact = false, title = 'Fly compass circuit', className = '' }: Props) {
+export default function FlyAnatomy({ compact = false, title = 'Fly compass circuit', className = '', intro }: Props) {
   const hint = useId();
   const heading = useId();
   const detailInput = useId();
@@ -40,7 +41,7 @@ export default function FlyAnatomy({ compact = false, title = 'Fly compass circu
   const pointers = useRef(new Map<number, { x: number; y: number; originX: number; originY: number }>());
   const wasPinching = useRef(false);
   const previousHover = useRef(0);
-  const [started, setStarted] = useState(!compact);
+  const [started, setStarted] = useState(!compact || Boolean(intro));
   const [metadata, setMetadata] = useState<AnatomyMetadata>();
   const [partners, setPartners] = useState<ModelPartners[]>();
   const [level, setLevel] = useState<Level>('overview');
@@ -55,7 +56,8 @@ export default function FlyAnatomy({ compact = false, title = 'Fly compass circu
   const [selected, setSelected] = useState(-1);
   const [hovered, setHovered] = useState(-1);
   const [isolated, setIsolated] = useState(false);
-  const [spinning, setSpinning] = useState(false);
+  const [spinning, setSpinning] = useState(Boolean(intro));
+  const [chapter, setChapter] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [variant, setVariant] = useState(0);
   const motion = useRef({ spinning, reducedMotion });
@@ -229,6 +231,25 @@ export default function FlyAnatomy({ compact = false, title = 'Fly compass circu
     if (next >= 0 && metadata && metadata.neurons[selected]?.family !== metadata.families[next]) select(-1);
   }
 
+  const chapters = [
+    { title: 'Whole circuit', family: '', camera: initialCamera, text: 'Start with the bilateral compass circuit.' },
+    { title: 'Heading cells', family: 'EPG', camera: { yaw: .38, pitch: -.34, zoom: 1.27 }, text: 'EPG cells carry a representation of heading.' },
+    { title: 'Circuit partners', family: 'Delta7', camera: { yaw: -.45, pitch: .31, zoom: 1.19 }, text: 'Δ7 cells provide a distinct view of the compass wiring.' },
+  ];
+
+  function openChapter(index: number) {
+    if (!metadata) return;
+    const next = chapters[index];
+    setChapter(index);
+    setSpinning(false);
+    setHovered(-1);
+    setSelected(-1);
+    setIsolated(false);
+    setFamily(metadata.families.indexOf(next.family));
+    targetCamera.current = { ...next.camera };
+    redraw.current();
+  }
+
   function pointerDown(event: PointerEvent<HTMLCanvasElement>) {
     if (!loadedLevel || event.button > 0) return;
     const { pointerId, clientX: x, clientY: y } = event;
@@ -299,8 +320,9 @@ export default function FlyAnatomy({ compact = false, title = 'Fly compass circu
   const counts = metadata?.levels[loadedLevel ?? 'overview'];
 
   return (
-    <section className={`fly-anatomy ${compact ? 'fly-anatomy--compact' : ''} ${className}`} aria-labelledby={heading}>
+    <section className={`fly-anatomy ${compact ? 'fly-anatomy--compact' : ''} ${intro ? 'fly-anatomy--immersive' : ''} ${className}`} aria-labelledby={heading}>
       <div className="fly-anatomy-stage">
+        {intro}
         <header className="fly-anatomy-heading">
           <div>
             <p className="fly-anatomy-label">Drosophila · FlyWire 783</p>
@@ -321,6 +343,8 @@ export default function FlyAnatomy({ compact = false, title = 'Fly compass circu
           {!started && <button className="fly-anatomy-enter" type="button" onClick={() => setStarted(true)}><CirclePlay aria-hidden="true" size={18} /> Explore the circuit</button>}
           {loading && <p className="fly-anatomy-state" role="status">Loading {level === 'overview' ? 'overview' : 'full branches'}…</p>}
           {error && <div className="fly-anatomy-state" role="status">{error} <button type="button" onClick={() => setRetry(value => value + 1)}>Retry</button></div>}
+          {loadedLevel && intro && !reducedMotion && <button className="fly-anatomy-orbit" type="button" aria-label={spinning ? 'Pause orbit' : 'Play orbit'}
+            onClick={() => setSpinning(!spinning)}>{spinning ? <CirclePause size={18} /> : <CirclePlay size={18} />}</button>}
           {loadedLevel && <span className="fly-anatomy-coordinate">{hoverCell ? `${hoverCell.type} · …${hoverCell.id.slice(-6)}` : 'SKELETON COORDINATES · μm'}</span>}
         </div>
         <div className="fly-anatomy-legend">
@@ -332,6 +356,15 @@ export default function FlyAnatomy({ compact = false, title = 'Fly compass circu
             : 'Fly compass neurons · CC BY 4.0'}</p>
         </div>
       </div>
+      {intro && <div className="anatomy-chapters">
+        <div role="group" aria-label="Scientific chapters">
+          {chapters.map((item, index) => <button type="button" className="impact-action" key={item.title}
+            disabled={!loadedLevel} aria-pressed={chapter === index} onClick={() => openChapter(index)}>
+            <span aria-hidden="true">0{index + 1}</span> {item.title}
+          </button>)}
+        </div>
+        <p role="status">{chapters[chapter].text}</p>
+      </div>}
       {loadedLevel && metadata && <div className="fly-anatomy-instrument">
         <div className="fly-anatomy-toolrow">
           <div className="fly-anatomy-camera" role="group" aria-label="Anatomy camera controls">
@@ -342,7 +375,7 @@ export default function FlyAnatomy({ compact = false, title = 'Fly compass circu
             <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 1.18)}><Minus size={17} /></button>
             <button type="button" aria-label="Zoom in" onClick={() => zoom(1.18)}><Plus size={17} /></button>
             <button type="button" aria-label="Reset camera" onClick={reset}><RotateCcw size={17} /></button>
-            {!reducedMotion && <button type="button" aria-label={spinning ? 'Pause orbit' : 'Play orbit'} onClick={() => setSpinning(!spinning)}>
+            {!intro && !reducedMotion && <button type="button" aria-label={spinning ? 'Pause orbit' : 'Play orbit'} onClick={() => setSpinning(!spinning)}>
               {spinning ? <CirclePause size={17} /> : <CirclePlay size={17} />}
             </button>}
           </div>

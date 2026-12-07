@@ -52,7 +52,10 @@ function Pages() {
     if (changed && (window.scrollY || window.scrollX)) window.scrollTo(0, 0);
     previousPath.current = pathname;
     if (!changed || mode === 'academic' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const transition = content.current?.animate([{ opacity: 0.8, translate: '0 4px' }, { opacity: 1, translate: '0 0' }], 210);
+    const transition = content.current?.animate([
+      { opacity: 0, clipPath: 'inset(5% 0 0)', transform: 'translateY(12px)' },
+      { opacity: 1, clipPath: 'inset(0)', transform: 'translateY(0)' },
+    ], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
     return () => transition?.cancel();
   }, [pathname, mode]);
   return <main tabIndex={-1} id="main-content" className="mx-auto min-h-[calc(100svh-5rem)] w-full max-w-7xl px-4 py-10 sm:px-8">

@@ -7,6 +7,7 @@ import type { ProjectDetail as Project } from '../data/projects';
 import { person } from '../data/site';
 import ResearchEvidence from '../components/ResearchEvidence';
 import ResearchExhibit from '../components/ResearchExhibit';
+import "./projects-visual.css";
 import NotFound from './NotFound';
 
 function fromProject(project: Project): DeepProject {
@@ -36,7 +37,7 @@ export default function ProjectDetail() {
   }, [project]);
   if (!project) return <NotFound />;
   const index = publishedProjects.indexOf(project);
-  return <DeepDetail project={project} content={deepProjects[project.slug] ?? fromProject(project)}
+  return <div data-project={project.slug}><DeepDetail project={project} content={deepProjects[project.slug] ?? fromProject(project)}
     exhibit={<><ResearchExhibit key={project.slug} slug={project.slug} /><ResearchEvidence slug={project.slug} /></>}
-    previous={publishedProjects[index - 1]} next={publishedProjects[index + 1]} />;
+    previous={publishedProjects[index - 1]} next={publishedProjects[index + 1]} /></div>;
 }
