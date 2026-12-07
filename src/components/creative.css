@@ -20,3 +20,10 @@ header nav a:hover:after,header nav a[aria-current=page]:after{transform:scaleX(
 .yad-exhibit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center}
 @media(max-width:700px){.yad-exhibit-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.yad-kinetic span,main button,header button,main a,header a,header nav a:after{transition:none!important;transform:none!important}.yad-impact{display:none}}
+
+.yad-kinetic,.yad-exhibit h2,.yad-landscape h2{font-family:Newsreader,Georgia,serif}
+.yad-landscape{position:relative;overflow:hidden;background:#efede4;color:#252927;min-height:300px;display:grid;grid-template-columns:1fr 1.4fr;align-items:center}
+.yad-landscape-copy{padding:32px;z-index:1}.yad-landscape h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.05}.yad-landscape button{border:1px solid currentColor;padding:8px 12px;margin-top:12px}.yad-landscape svg{width:100%;height:auto;align-self:end}.yad-companion>g{animation:yad-float 3s ease-in-out infinite}.yad-eyes{transform-origin:center;animation:yad-blink 5s infinite}.yad-leaf{animation:yad-drift 7s linear infinite}.yad-tree{transform-origin:690px 200px;animation:yad-wind 4s ease-in-out infinite}
+@keyframes yad-float{50%{transform:translateY(-12px)}}@keyframes yad-blink{95%{transform:scaleY(1)}97%{transform:scaleY(.1)}100%{transform:scaleY(1)}}@keyframes yad-drift{from{transform:translate(-20px,-30px);opacity:0}20%{opacity:1}to{transform:translate(100px,100px) rotate(25deg);opacity:0}}@keyframes yad-wind{50%{transform:rotate(3deg)}}
+@media(max-width:700px){.yad-landscape{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.yad-landscape *{animation:none!important;transform:none!important}}
