@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import './components/creative.css';
 import { person } from './data/site';
 import { Shell } from "./components/Shell";
 
@@ -31,7 +32,7 @@ function Pages() {
     if (!changed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let cancelled = false;
     void import('motion/mini').then(({ animate }) => {
-      if (!cancelled && content.current) animate(content.current, { opacity: [0.85, 1] }, { duration: 0.15 });
+      if (!cancelled && content.current) animate(content.current, { opacity: [0.85, 1] }, { duration: 0.35 });
     });
     return () => { cancelled = true; };
   }, [pathname]);
@@ -55,5 +56,6 @@ function Pages() {
 }
 
 export default function App() {
+ useEffect(()=>{const impact=(e:MouseEvent)=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!e.detail||!(e.target instanceof Element)||!e.target.closest('button,a'))return;const ring=document.createElement('span');ring.className='yad-impact';ring.setAttribute('aria-hidden','true');ring.style.setProperty('--x',e.clientX+'px');ring.style.setProperty('--y',e.clientY+'px');document.body.append(ring);setTimeout(()=>ring.remove(),500);};document.addEventListener('click',impact);return()=>document.removeEventListener('click',impact);},[]);
   return <HashRouter><Shell><Pages /></Shell></HashRouter>;
 }
