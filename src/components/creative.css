@@ -1,0 +1,61 @@
+.portfolio-nav nav a { position: relative; text-decoration: none; }
+.portfolio-nav nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.portfolio-nav nav a:is(:hover, :focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-experience="experience"] .impact-action { transition: transform .24s cubic-bezier(.15,1.55,.45,1), background-color .18s, color .18s; }
+  [data-experience="experience"] .impact-action:active { transform: scale(.96); }
+  [data-experience="experience"] .portfolio-nav nav a::after { transition: transform .22s ease-out; }
+  .yad-impact {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    left: var(--x);
+    top: var(--y);
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 50%;
+    animation: yad-impact .48s ease-out forwards;
+  }
+  @keyframes yad-impact {
+    from { transform: translate(-50%, -50%) scale(.3); opacity: .8; }
+    to { transform: translate(-50%, -50%) scale(6); opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yad-impact::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    background: radial-gradient(circle, currentColor 14%, transparent 16%) 0 0 / 3px 3px;
+    color: #df8375;
+    mask-image: radial-gradient(circle, transparent 24%, #000 40% 62%, transparent 75%);
+  }
+  .yad-impact::after {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 1px;
+    top: 50%;
+    left: 54%;
+    background: #e68e7e;
+    transform: rotate(-27deg);
+    transform-origin: left center;
+    animation: yad-impact-cut .39s ease-out both;
+  }
+  @keyframes yad-impact-cut {
+    from { opacity: .8; scale: .35 1; }
+    to { opacity: 0; scale: 1.65 1; }
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, FilterChips, SectionHeading, Timeline, label, panel } from '../components/ui';
+import { Button, FilterChips, SectionHeading, Timeline, label } from '../components/ui';
+import { EditorialHeader, EditorialPage } from '../components/ui/EditorialPage';
 import { publishedExperience } from '../data/catalog';
 import { certifications } from '../data/site';
 import { photos } from '../data/photos';
@@ -19,19 +20,18 @@ export default function About() {
   const [expanded, setExpanded] = useState(false);
   const matches = certifications.filter(item => group === 'All' || item.group === group);
   const shown = expanded ? matches : matches.slice(0, 6);
-  // TODO(Ali): personal background paragraph
-  return <div className="mx-auto max-w-[1120px] space-y-9">
-    <header className="max-w-3xl space-y-3"><h1>About</h1>
+  return <EditorialPage>
+    <EditorialHeader label="About" title="About me">
       <p>In Wrocław I study Applied Computer Science and spend most of my time on research about connectomes, HPC and LLM reliability.</p>
       <p>Outside research I present science news on Radio LUZ, run an IBM Z club and help a student rocketry team.</p>
-    </header>
-    <section><SectionHeading>Experience</SectionHeading><Experience /></section>
-    <section className="space-y-4">
+    </EditorialHeader>
+    <section className="editorial-section"><SectionHeading>Experience</SectionHeading><Experience /></section>
+    <section className="editorial-section space-y-4">
       <SectionHeading>Certifications</SectionHeading>
       <FilterChips name="Certification groups" options={groups} value={group} onChange={value => { setGroup(value); setExpanded(false); }} />
-      <div className={panel + ' overflow-hidden'}>
+      <div>
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-tint"><tr><th scope="col" className="p-2 sm:p-3">Certification</th><th scope="col" className="p-2 sm:p-3">Issuer</th><th scope="col" className="p-2 sm:p-3">Date</th></tr></thead>
+          <thead className="border-b border-line"><tr><th scope="col" className="p-2 sm:p-3">Certification</th><th scope="col" className="p-2 sm:p-3">Issuer</th><th scope="col" className="p-2 sm:p-3">Date</th></tr></thead>
           <tbody>{shown.map(item => <tr key={item.title} className="border-t border-line">
             <th scope="row" className="p-2 font-semibold sm:p-3">{item.title}</th>
             <td className="p-2 sm:p-3">{item.issuer}</td><td className="p-2 sm:p-3">{item.date}</td>
@@ -40,10 +40,10 @@ export default function About() {
       </div>
       {matches.length > 6 && <Button onClick={() => setExpanded(value => !value)}>{expanded ? 'Show fewer' : `Show all ${matches.length}`}</Button>}
     </section>
-    {photos.length >= 3 && <section><SectionHeading>Photography</SectionHeading>
+    {photos.length >= 3 && <section className="editorial-section"><SectionHeading>Photography</SectionHeading>
       <div className="mb-4 grid grid-cols-3 items-start gap-3">{photos.slice(0, 3).map(photo =>
         <PhotoImage key={photo.src800} photo={photo} sizes="33vw" className="rounded-lg border border-line" />)}</div>
       <Button to="/photography">See more photos →</Button>
     </section>}
-  </div>;
+  </EditorialPage>;
 }

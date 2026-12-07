@@ -1,0 +1,591 @@
+{
+  "browserVersion": "156.0.8078.79",
+  "base": "http://127.0.0.1:4173/portfolio_web/",
+  "results": [
+    {
+      "name": "desktop renders /",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /research",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /cv",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /about",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /photography",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /contact",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/neuroos",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/connectometwin",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/chessfly",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/fly-connectome",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/budgetaware-hpo",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/physics-residual-aqa",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/cyber-defense-generalization",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/trust-but-verify",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/adni-brain-age",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/zen-os",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/climateguard",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/banglatruth",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/multilingual-sentiment",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /projects/credit-risk",
+      "status": "passed"
+    },
+    {
+      "name": "desktop renders /missing-route",
+      "status": "passed"
+    },
+    {
+      "name": "desktop browser and local network errors",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /research",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /cv",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /about",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /photography",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /contact",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/neuroos",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/connectometwin",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/chessfly",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/fly-connectome",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/budgetaware-hpo",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/physics-residual-aqa",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/cyber-defense-generalization",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/trust-but-verify",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/adni-brain-age",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/zen-os",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/climateguard",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/banglatruth",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/multilingual-sentiment",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /projects/credit-risk",
+      "status": "passed"
+    },
+    {
+      "name": "tablet renders /missing-route",
+      "status": "passed"
+    },
+    {
+      "name": "tablet browser and local network errors",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /research",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /cv",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /about",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /photography",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /contact",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/neuroos",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/connectometwin",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/chessfly",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/fly-connectome",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/budgetaware-hpo",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/physics-residual-aqa",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/cyber-defense-generalization",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/trust-but-verify",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/adni-brain-age",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/zen-os",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/climateguard",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/banglatruth",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/multilingual-sentiment",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /projects/credit-risk",
+      "status": "passed"
+    },
+    {
+      "name": "mobile renders /missing-route",
+      "status": "passed"
+    },
+    {
+      "name": "mobile browser and local network errors",
+      "status": "passed"
+    },
+    {
+      "name": "all linked hash routes resolve to a tested destination",
+      "status": "passed"
+    },
+    {
+      "name": "home renders without fetching anatomical geometry before activation",
+      "status": "passed"
+    },
+    {
+      "name": "keyboard skip link and research CTA move focus",
+      "status": "passed"
+    },
+    {
+      "name": "original character interaction, pause and reduced-motion behavior",
+      "status": "passed"
+    },
+    {
+      "name": "academic mode persists and suppresses exhibits",
+      "status": "passed"
+    },
+    {
+      "name": "theme switching persists",
+      "status": "passed"
+    },
+    {
+      "name": "project filter and hash reload",
+      "status": "passed"
+    },
+    {
+      "name": "photography lightbox, keyboard traversal and closing",
+      "status": "passed"
+    },
+    {
+      "name": "music panel opens and playback or outbound fallback works",
+      "status": "passed"
+    },
+    {
+      "name": "contact email fallback is available",
+      "status": "passed"
+    },
+    {
+      "name": "desktop interactions have no runtime errors",
+      "status": "passed"
+    },
+    {
+      "name": "mobile drawer navigation and touch character interaction",
+      "status": "passed"
+    },
+    {
+      "name": "progressive fly anatomy, keyboard camera, orbit and isolation",
+      "status": "passed"
+    },
+    {
+      "name": "touch anatomy pinch zoom",
+      "status": "passed"
+    },
+    {
+      "name": "2D anatomy fallback when WebGL context is unavailable",
+      "status": "passed"
+    },
+    {
+      "name": "ChessFly chapters, parameter adjustment and reset",
+      "status": "passed"
+    },
+    {
+      "name": "NeuroOS module navigation",
+      "status": "passed"
+    },
+    {
+      "name": "ConnectomeTwin reconstruction comparison",
+      "status": "passed"
+    },
+    {
+      "name": "AQA pose model and phase controls",
+      "status": "passed"
+    },
+    {
+      "name": "HPO budget and run-method comparison",
+      "status": "passed"
+    },
+    {
+      "name": "defensive evidence matrix profile, subset and metric",
+      "status": "passed"
+    },
+    {
+      "name": "research interactions have no runtime errors",
+      "status": "passed"
+    }
+  ],
+  "timing": {
+    "initialHome": {
+      "navigation": {
+        "domContentLoadedMs": 74,
+        "loadMs": 74
+      },
+      "resources": [
+        {
+          "path": "/portfolio_web/assets/newsreader-latin-400-normal-BFBkh4jY.woff2",
+          "transferSize": 22780
+        },
+        {
+          "path": "/portfolio_web/assets/inter-latin-400-normal-C38fXH4l.woff2",
+          "transferSize": 23964
+        },
+        {
+          "path": "/portfolio_web/assets/index-ZkUSzITA.css",
+          "transferSize": 8150
+        },
+        {
+          "path": "/portfolio_web/assets/index-Bz-MDzAQ.js",
+          "transferSize": 84345
+        },
+        {
+          "path": "/portfolio_web/assets/Home-B5tMyl2f.js",
+          "transferSize": 1857
+        },
+        {
+          "path": "/portfolio_web/assets/index-CBvAKNjH.js",
+          "transferSize": 3081
+        },
+        {
+          "path": "/portfolio_web/assets/catalog-7HdWwxPw.js",
+          "transferSize": 10159
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-down-7yqLY7ZI.js",
+          "transferSize": 638
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-up-right-CqhoOhYM.js",
+          "transferSize": 640
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-right-DdMybOuS.js",
+          "transferSize": 638
+        },
+        {
+          "path": "/portfolio_web/assets/Home-Br1HAa-h.css",
+          "transferSize": 1533
+        },
+        {
+          "path": "/portfolio_web/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2",
+          "transferSize": 22132
+        },
+        {
+          "path": "/portfolio_web/assets/MusicPlayer-B3VF1wke.js",
+          "transferSize": 3760
+        },
+        {
+          "path": "/portfolio_web/favicon.svg",
+          "transferSize": 533
+        },
+        {
+          "path": "/portfolio_web/assets/FlyAnatomy-LYD9QgvN.js",
+          "transferSize": 8470
+        },
+        {
+          "path": "/portfolio_web/assets/arrow-left-C4IBHkYq.js",
+          "transferSize": 638
+        },
+        {
+          "path": "/portfolio_web/assets/FlyAnatomy-CAlrv21j.css",
+          "transferSize": 1933
+        },
+        {
+          "path": "/portfolio_web/assets/LivingLandscape-kOC0kzTE.js",
+          "transferSize": 1207
+        },
+        {
+          "path": "/portfolio_web/assets/LivingLandscape-DuLEGW0a.css",
+          "transferSize": 1691
+        },
+        {
+          "path": "/portfolio_web/research/flywire-783/overview.webp",
+          "transferSize": 178496
+        },
+        {
+          "path": "/portfolio_web/assets/inter-latin-600-normal-LgqL8muc.woff2",
+          "transferSize": 24752
+        },
+        {
+          "path": "/portfolio_web/art/field-notes-mountains.webp",
+          "transferSize": 287990
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "/workspace/shared/portfolio-qa/release/desktop-home.png",
+    "/workspace/shared/portfolio-qa/release/desktop-landscape.png",
+    "/workspace/shared/portfolio-qa/release/desktop-research.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects.png",
+    "/workspace/shared/portfolio-qa/release/desktop-cv.png",
+    "/workspace/shared/portfolio-qa/release/desktop-about.png",
+    "/workspace/shared/portfolio-qa/release/desktop-photography.png",
+    "/workspace/shared/portfolio-qa/release/desktop-contact.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-neuroos.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-neuroos-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-connectometwin.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-connectometwin-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-chessfly.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-chessfly-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-fly-connectome.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-fly-connectome-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-budgetaware-hpo.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-budgetaware-hpo-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-physics-residual-aqa.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-physics-residual-aqa-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-cyber-defense-generalization.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-cyber-defense-generalization-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-trust-but-verify.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-trust-but-verify-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-adni-brain-age.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-adni-brain-age-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-zen-os.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-zen-os-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-climateguard.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-climateguard-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-banglatruth.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-banglatruth-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-multilingual-sentiment.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-multilingual-sentiment-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-credit-risk.png",
+    "/workspace/shared/portfolio-qa/release/desktop-projects-credit-risk-study.png",
+    "/workspace/shared/portfolio-qa/release/desktop-missing-route.png",
+    "/workspace/shared/portfolio-qa/release/tablet-home.png",
+    "/workspace/shared/portfolio-qa/release/tablet-landscape.png",
+    "/workspace/shared/portfolio-qa/release/tablet-research.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects.png",
+    "/workspace/shared/portfolio-qa/release/tablet-cv.png",
+    "/workspace/shared/portfolio-qa/release/tablet-about.png",
+    "/workspace/shared/portfolio-qa/release/tablet-photography.png",
+    "/workspace/shared/portfolio-qa/release/tablet-contact.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-neuroos.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-neuroos-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-connectometwin.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-connectometwin-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-chessfly.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-chessfly-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-fly-connectome.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-fly-connectome-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-budgetaware-hpo.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-budgetaware-hpo-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-physics-residual-aqa.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-physics-residual-aqa-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-cyber-defense-generalization.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-cyber-defense-generalization-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-trust-but-verify.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-trust-but-verify-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-adni-brain-age.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-adni-brain-age-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-zen-os.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-zen-os-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-climateguard.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-climateguard-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-banglatruth.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-banglatruth-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-multilingual-sentiment.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-multilingual-sentiment-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-credit-risk.png",
+    "/workspace/shared/portfolio-qa/release/tablet-projects-credit-risk-study.png",
+    "/workspace/shared/portfolio-qa/release/tablet-missing-route.png",
+    "/workspace/shared/portfolio-qa/release/mobile-home.png",
+    "/workspace/shared/portfolio-qa/release/mobile-landscape.png",
+    "/workspace/shared/portfolio-qa/release/mobile-research.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects.png",
+    "/workspace/shared/portfolio-qa/release/mobile-cv.png",
+    "/workspace/shared/portfolio-qa/release/mobile-about.png",
+    "/workspace/shared/portfolio-qa/release/mobile-photography.png",
+    "/workspace/shared/portfolio-qa/release/mobile-contact.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-neuroos.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-neuroos-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-connectometwin.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-connectometwin-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-chessfly.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-chessfly-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-fly-connectome.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-fly-connectome-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-budgetaware-hpo.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-budgetaware-hpo-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-physics-residual-aqa.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-physics-residual-aqa-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-cyber-defense-generalization.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-cyber-defense-generalization-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-trust-but-verify.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-trust-but-verify-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-adni-brain-age.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-adni-brain-age-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-zen-os.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-zen-os-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-climateguard.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-climateguard-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-banglatruth.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-banglatruth-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-multilingual-sentiment.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-multilingual-sentiment-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-credit-risk.png",
+    "/workspace/shared/portfolio-qa/release/mobile-projects-credit-risk-study.png",
+    "/workspace/shared/portfolio-qa/release/mobile-missing-route.png",
+    "/workspace/shared/portfolio-qa/release/landscape-desktop.png",
+    "/workspace/shared/portfolio-qa/release/academic-mode-desktop.png",
+    "/workspace/shared/portfolio-qa/release/landscape-mobile.png",
+    "/workspace/shared/portfolio-qa/release/fly-anatomy-desktop.png",
+    "/workspace/shared/portfolio-qa/release/fly-anatomy-isolated.png",
+    "/workspace/shared/portfolio-qa/release/fly-anatomy-mobile.png",
+    "/workspace/shared/portfolio-qa/release/fly-anatomy-fallback.png",
+    "/workspace/shared/portfolio-qa/release/chessfly-wiring.png",
+    "/workspace/shared/portfolio-qa/release/hpo-benchmark.png",
+    "/workspace/shared/portfolio-qa/release/defensive-aggregate-matrix.png"
+  ]
+}

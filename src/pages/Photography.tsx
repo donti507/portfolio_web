@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { CopyButton, FilterChips, label, panel } from '../components/ui';
+import { CopyButton, FilterChips } from '../components/ui';
+import { EditorialHeader, EditorialPage } from '../components/ui/EditorialPage';
 import { PhotoImage } from '../components/PhotoImage';
 import { categories, photos, photoSlug, type Photo } from '../data/photos';
 
@@ -53,37 +54,35 @@ export default function Photography() {
     (target && target !== document.body && target.isConnected ? target : title.current)?.focus({ preventScroll: true });
   }
 
-  return <div className="mx-auto max-w-[1120px] space-y-7">
-    <header className="space-y-3 border-b border-line pb-6">
-      <p className={label}>Photography</p>
-      <h1 ref={title} tabIndex={-1}>Through the lens</h1>
+  return <EditorialPage>
+    <EditorialHeader label="Photography" title="Through the lens" headingRef={title}>
       <p className="text-muted">Wrocław in every season, places I've travelled and the corners where the work happens. All photos are my own.</p>
-    </header>
-    <FilterChips name="Photo categories" value={category}
+    </EditorialHeader>
+    <div className="mb-6"><FilterChips name="Photo categories" value={category}
       options={categories.map(item => ({value: item.value, label: `${item.label} (${item.value === 'all' ? photos.length : photos.filter(photo => photo.category === item.value).length})`}))}
-      onChange={value => setParams({ c: value })} />
+      onChange={value => setParams({ c: value })} /></div>
     {!photos.length ? <p className="text-muted">Photos coming soon.</p> :
       !filtered.length ? <p className="text-muted">No photos in this category yet.</p> : null}
-    {featured && <button type="button" className={panel + ' relative block w-full overflow-hidden text-left'}
+    {featured && <button type="button" className="photo-feature mb-8 block w-full text-left"
       onClick={event => {
         returnFocus.current = event.currentTarget;
         updatePhoto(featured);
       }}>
-      <PhotoImage key={featured.src800} photo={featured} sizes="(min-width: 1120px) 1120px, 100vw" className="aspect-video object-cover" />
-      <span className="absolute inset-x-0 bottom-0 block border-t border-line bg-card/95 p-3 text-ink sm:p-5">
-        <span className="block font-heading text-xl"><span className="sr-only">View featured photo: </span>{featured.title}</span>
+      <PhotoImage key={featured.src800} photo={featured} sizes="(min-width: 1120px) 1120px, 100vw" className="aspect-[16/7] object-cover" />
+      <span className="block py-4 text-ink">
+        <span className="block font-heading text-2xl"><span className="sr-only">View featured photo: </span>{featured.title}</span>
         {featured.caption && <span className="block text-sm text-muted">{featured.caption}</span>}
       </span>
     </button>}
-    <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-      {filtered.map(photo => <div key={photo.src1600} className="mb-4 break-inside-avoid">
+    <div className="editorial-gallery">
+      {filtered.map(photo => <div key={photo.src1600}>
         <button type="button" data-photo={photoSlug(photo)}
-          className={panel + ' block w-full overflow-hidden text-left hover:border-primary'} onClick={event => {
+          onClick={event => {
             returnFocus.current = event.currentTarget;
             updatePhoto(photo);
           }}>
           <PhotoImage photo={photo} sizes={gallerySizes} />
-          <span className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 px-3 py-2 text-sm text-ink">
+          <span className="text-sm text-ink">
             <span><span className="sr-only">View photo: </span>{photo.title}</span>{photo.date && <span className="font-mono text-xs text-muted">{photo.date}</span>}
           </span>
         </button>
@@ -126,5 +125,5 @@ export default function Photography() {
         </div>
       </>}
     </dialog>
-  </div>;
+  </EditorialPage>;
 }

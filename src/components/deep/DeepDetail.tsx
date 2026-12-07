@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { DeepProject, SectionKey } from '../../data/deep';
 import type { ProjectDetail } from '../../data/projects';
@@ -16,7 +17,7 @@ function OriginalContent({ project, field }: {project: ProjectDetail; field: Sec
   return <p>{value}</p>;
 }
 
-export function DeepDetail({ project, content, previous, next }: {project: ProjectDetail; content: DeepProject; previous?: ProjectDetail; next?: ProjectDetail}) {
+export function DeepDetail({ project, content, previous, next, exhibit }: {project: ProjectDetail; content: DeepProject; previous?: ProjectDetail; next?: ProjectDetail; exhibit?: ReactNode}) {
   const primary = project.links.find(link => link.kind === 'paper') ?? project.links.find(link => link.kind === 'demo') ?? project.links[0];
   const sections = content.sections.map((section, index) => ({...section, number: String(index + 1).padStart(2,'0')}));
   const links = primary ? [primary, ...project.links.filter(link => link !== primary)] : [];
@@ -38,6 +39,7 @@ export function DeepDetail({ project, content, previous, next }: {project: Proje
         {link.kind === 'paper' ? 'Read the preprint' : link.label}
       </Button>)}</div>
     </header>
+    {exhibit}
     {!!content.metrics.length && <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">{content.metrics.map(metric => <MetricCard key={metric.label} metric={metric} />)}</dl>}
     {content.artifact && <section className={panel + ' space-y-4 p-3 [content-visibility:auto] [contain-intrinsic-size:auto_400px] sm:p-5'}>
       <PanelHeader eyebrow={content.artifact.eyebrow} title={content.artifact.title} />

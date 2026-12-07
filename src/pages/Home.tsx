@@ -1,46 +1,86 @@
+import { lazy, Suspense, type CSSProperties } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button, CitationCard, SectionHeading, StatTile, label, panel } from '../components/ui';
-import { cv, email } from '../components/Shell';
+import { Button, CitationCard, Figure } from '../components/ui';
+import { cv } from '../components/Shell';
+import { useExperience } from '../components/ExperienceMode';
 import { projectBySlug } from '../data/catalog';
-import ScientificHero from '../components/ScientificHero';
-import { home, person, publications, researchInterests } from '../data/site';
+import { home, person, education, publications } from '../data/site';
+import './home.css';
 
-const interestSlugs = ['fly-connectome', 'adni-brain-age', 'budgetaware-hpo', 'trust-but-verify'];
-export function Interests() {
-  return <div className="grid gap-4 sm:grid-cols-2">{researchInterests.map((interest, index) => <article className={panel + ' p-5'} key={interest.title}>
-    <h3><Link to={`/projects/${interestSlugs[index]}`}>{interest.title}</Link></h3>
-    <p className="mt-2 text-muted">{interest.body}</p>
-  </article>)}</div>;
+const FlyAnatomy = lazy(() => import('../components/anatomy/FlyAnatomy'));
+const LivingLandscape = lazy(() => import('../components/LivingLandscape'));
+const featured = ['neuroos', 'connectometwin', 'chessfly', 'budgetaware-hpo', 'physics-residual-aqa', 'cyber-defense-generalization']
+  .map(projectBySlug)
+  .filter(project => project !== undefined);
+const preprint = publications.find(publication => publication.kind === 'Preprint');
+
+function KineticName() {
+  return <h1 aria-label={person.name} className="home-name">
+    {person.name.split(' ').map((word, wordIndex) => <span className={wordIndex > 1 ? 'home-surname' : undefined} aria-hidden="true" key={word}>
+      {Array.from(word).map((letter, index) => <span key={index} style={{ '--letter-delay': `${(wordIndex * 3 + index) * 32}ms` } as CSSProperties}>{letter}</span>)}
+    </span>)}
+  </h1>;
 }
 
 export default function Home() {
-  return <div className="yad-home mx-auto max-w-[1120px] space-y-16">
-    <section className="grid items-center gap-8 md:grid-cols-[.9fr_1.1fr]">
-      <div className="space-y-5">
-        <p className={label}>{person.name} · Wrocław</p>
-        <h1 className="yad-title">Understanding <em>intelligence.</em></h1>
-        <p className="max-w-3xl text-muted">{home.heroBody}</p>
-        <div className="flex flex-wrap gap-2">
-          <Button href={person.links.arxiv} variant="primary">Read the preprint</Button>
-          {cv && <Button href={cv}>Download CV</Button>}<Button to="/projects" variant="ghost">View projects</Button>
-        </div>
+  const { mode } = useExperience();
+  const figure = projectBySlug('fly-connectome')?.figures?.[0];
+  const intro = <div className="home-exhibit-intro">
+    <p className="home-kicker"><span /> NeuroAI · Connectomics</p>
+    <KineticName />
+    <p className="home-exhibit-question">Explore the wiring of the fly’s compass.</p>
+  </div>;
+  return <div className="home-editorial">
+    {mode === 'experience' ? <Suspense fallback={<div className="home-viewer-load">{intro}<p role="status">Loading fly anatomy…</p></div>}>
+      <FlyAnatomy compact intro={intro} />
+    </Suspense> : <section className="home-intro" aria-label="Introduction">
+      <div>
+        <p className="home-kicker"><span /> NeuroAI · Connectomics · Computing</p>
+        <KineticName />
+        <p className="home-question">{home.heroTitle}</p>
       </div>
-      <ScientificHero />
+      <p className="text-muted">{education[0].school}<br />{education[0].degree} · {person.location}</p>
+    </section>}
+    {mode === 'academic' && figure && <Figure figure={figure} priority />}
+    <nav className="home-quicklinks" aria-label="Homepage sections">
+      <button type="button" className="home-link impact-action" onClick={() => {
+        const target = document.getElementById('featured-research');
+        target?.scrollIntoView();
+        target?.focus({ preventScroll: true });
+      }}>Explore research <ArrowDown size={16} /></button>
+      {cv ? <a href={cv} className="home-link">Download CV <ArrowUpRight size={16} /></a>
+        : <Link to="/cv" className="home-link">View CV <ArrowUpRight size={16} /></Link>}
+    </nav>
+
+    <section id="featured-research" className="home-section" tabIndex={-1}>
+      <div className="home-section-title">
+        <h2>Selected research</h2>
+        <Link to="/projects" className="home-link">All projects <ArrowRight size={16} /></Link>
+      </div>
+      {featured.map(project => <Link className="home-research-row" key={project.slug} to={`/projects/${project.slug}`}>
+        <h3>{project.shortTitle || project.title}</h3>
+        <ArrowUpRight size={22} />
+      </Link>)}
     </section>
-    <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">{home.stats.map(stat => <StatTile key={stat.label} stat={stat} />)}</dl>
-    <section><SectionHeading>Research questions</SectionHeading><Interests /></section>
-    <section>
-      <div className="flex flex-wrap justify-between gap-2"><SectionHeading>Featured work</SectionHeading><Link to="/projects">All projects →</Link></div>
-      <div className="border-t border-line">{home.featuredProjectSlugs.map(projectBySlug).map(project => project &&
-        <Link key={project.slug} to={`/projects/${project.slug}`} className="yad-work"><h3>{project.title}</h3><span aria-hidden="true">↗</span></Link>)}</div>
-    </section>
-    <section><SectionHeading>Latest preprint</SectionHeading><CitationCard publication={publications.find(publication => publication.kind === 'Preprint')!} /></section>
-    <section className={panel + ' p-5'}><SectionHeading>Now, Nov 2026</SectionHeading>
-      <ul className="list-disc space-y-2 pl-5">{home.now.map(item => <li key={item}>{item}</li>)}</ul>
-    </section>
-    <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-tint p-5">
-      <h2>Working on something related? I'd like to hear about it.</h2>
-      <div className="flex gap-2"><Button href={email} variant="primary">Email</Button><Button to="/cv">CV</Button></div>
+
+    <div className="home-reading">
+      <section>
+        <h2>About my research</h2>
+        <p className="text-muted">{home.heroBody}</p>
+        <Link to="/about" className="home-link">Academic experience <ArrowRight size={16} /></Link>
+      </section>
+      {preprint && <section>
+        <h2>Latest preprint</h2>
+        <CitationCard publication={preprint} />
+        <Link to="/research?section=publications" className="home-link">All publications <ArrowRight size={16} /></Link>
+      </section>}
+    </div>
+
+    {mode === 'experience' && <Suspense fallback={null}><LivingLandscape /></Suspense>}
+    <section className="home-contact">
+      <h2>Working on something related?</h2>
+      <Button to="/contact">Get in touch <ArrowUpRight size={16} /></Button>
     </section>
   </div>;
 }

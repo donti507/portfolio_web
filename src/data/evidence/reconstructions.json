@@ -1,0 +1,104 @@
+{
+  "versions": [
+    {
+      "id": "mcns",
+      "name": "male CNS v1.0",
+      "fly": "male CNS"
+    },
+    {
+      "id": "mcns_neuprint",
+      "name": "male CNS (neuPrint)",
+      "fly": "male CNS"
+    },
+    {
+      "id": "hemibrain",
+      "name": "hemibrain v1.2.1",
+      "fly": "hemibrain"
+    },
+    {
+      "id": "fafb",
+      "name": "FlyWire (Princeton synapses)",
+      "fly": "FlyWire"
+    },
+    {
+      "id": "fafb_unfiltered",
+      "name": "FlyWire (unfiltered)",
+      "fly": "FlyWire"
+    },
+    {
+      "id": "fafb_buhmann",
+      "name": "FlyWire (Buhmann synapses)",
+      "fly": "FlyWire"
+    },
+    {
+      "id": "banc",
+      "name": "BANC v888",
+      "fly": "BANC"
+    }
+  ],
+  "differences": [
+    {
+      "pair": "fafb__fafb_buhmann",
+      "counts": {
+        "added": 3470,
+        "removed": 1759,
+        "changed": 5560,
+        "changed_ratio": 5560
+      }
+    },
+    {
+      "pair": "fafb__fafb_unfiltered",
+      "counts": {
+        "added": 6599,
+        "removed": 0,
+        "changed": 0,
+        "changed_ratio": 0
+      }
+    },
+    {
+      "pair": "fafb_unfiltered__fafb_buhmann",
+      "counts": {
+        "added": 656,
+        "removed": 5544,
+        "changed": 5690,
+        "changed_ratio": 5690
+      }
+    },
+    {
+      "pair": "mcns__mcns_neuprint",
+      "counts": {
+        "added": 6537,
+        "removed": 0,
+        "changed": 0,
+        "changed_ratio": 0
+      }
+    }
+  ],
+  "refits": [
+    {
+      "pair": "fafb__fafb_buhmann",
+      "zeroShot": 85.472,
+      "refit": 15.923
+    },
+    {
+      "pair": "fafb_buhmann__fafb",
+      "zeroShot": 89.183,
+      "refit": 81.631
+    },
+    {
+      "pair": "fafb__fafb_unfiltered",
+      "zeroShot": 54.077,
+      "refit": 11.477
+    },
+    {
+      "pair": "mcns__mcns_neuprint",
+      "zeroShot": 20.938,
+      "refit": 5.564
+    },
+    {
+      "pair": "mcns__hemibrain",
+      "zeroShot": 77.347,
+      "refit": 32.026
+    }
+  ]
+}

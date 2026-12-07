@@ -1,0 +1,34 @@
+[data-project] { --exhibit-paper: #182b36; --exhibit-accent: #99dadb; --exhibit-ink: #e8eded; }
+[data-project="neuroos"] { --exhibit-paper: #192532; --exhibit-accent: #8de5ef; }
+[data-project="connectometwin"] { --exhibit-paper: #1b2f32; --exhibit-accent: #a0e1cd; }
+[data-project="chessfly"], [data-project="fly-connectome"] { --exhibit-paper: #20283a; --exhibit-accent: #aabdff; }
+[data-project="budgetaware-hpo"] { --exhibit-paper: #30291f; --exhibit-accent: #f0c187; }
+[data-project="physics-residual-aqa"] { --exhibit-paper: #31242b; --exhibit-accent: #f3a5a9; }
+[data-project="cyber-defense-generalization"] { --exhibit-paper: #20302b; --exhibit-accent: #a2dcac; }
+[data-project="trust-but-verify"] { --exhibit-paper: #362925; --exhibit-accent: #f4ba95; }
+[data-project="adni-brain-age"] { --exhibit-paper: #29312d; --exhibit-accent: #c3d6a5; }
+[data-project="zen-os"] { --exhibit-paper: #282632; --exhibit-accent: #ddbded; }
+[data-project="climateguard"] { --exhibit-paper: #173337; --exhibit-accent: #a3e6d7; }
+[data-project="banglatruth"] { --exhibit-paper: #342632; --exhibit-accent: #f2b1c8; }
+[data-project="multilingual-sentiment"] { --exhibit-paper: #2b2d3e; --exhibit-accent: #c2caff; }
+[data-project="credit-risk"] { --exhibit-paper: #342d21; --exhibit-accent: #efcf97; }
+[data-project] .study {
+  --study-paper: var(--exhibit-paper);
+  --study-accent: var(--exhibit-accent);
+  --study-ink: var(--exhibit-ink);
+  border: none;
+  border-top: 2px solid var(--study-accent);
+  padding-block: clamp(1.3rem, 3.5vw, 3.2rem);
+}
+[data-project] .study-plate { background: transparent; border: 0; }
+[data-experience="academic"] [data-project] .study {
+  color-scheme: inherit;
+  --study-paper: var(--color-surface);
+  --study-accent: var(--color-primary);
+  --study-ink: var(--color-ink);
+  --study-muted: var(--color-muted);
+  --study-line: var(--color-line);
+  --study-warm: var(--color-primary);
+}
+[data-experience="academic"] [data-project] .study button:hover,
+[data-experience="academic"] [data-project] .study button[aria-pressed=true] { background: var(--color-tint); }

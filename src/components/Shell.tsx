@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Github, GraduationCap, Mail, Menu, Moon, Sun, X } from 'lucide-react';
+import { Github, GraduationCap, Menu, Moon, Sun, X } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { person } from '../data/site';
 import { asset, hasAsset } from '../data/assets';
 import tracks from '../data/music.json';
 import { youtubeTracks } from "../data/youtube-music";
+
+import { useExperience } from './ExperienceMode';
 
 const MusicPlayer = lazy(() => import('./MusicPlayer'));
 
@@ -40,6 +42,7 @@ function useTheme() {
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
+  const { mode, toggleMode } = useExperience();
   const menu = useRef<HTMLDialogElement>(null);
   const [theme, toggleTheme] = useTheme();
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
@@ -48,22 +51,19 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const links = navigation.map(([name, to]) => <NavLink key={to} to={to} end={to === '/'}
     onClick={() => menu.current?.close()}
     className="py-2 text-ink aria-[current=page]:text-primary aria-[current=page]:underline decoration-2 underline-offset-8">{name}</NavLink>);
-  return <div className="flex min-h-screen flex-col">
+  return <div className="flex min-h-screen flex-col" data-experience={mode}>
     <a href="#main-content" onClick={event => {
       event.preventDefault();
       document.getElementById('main-content')?.focus();
     }} className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3">Skip to content</a>
     <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur-sm">
-      <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-        <div>
-          <Link to="/" className="font-heading text-headline-md text-ink">{person.name}</Link>
-          <div className="font-mono text-xs text-muted">Wrocław · CS &amp; NeuroAI</div>
-        </div>
+      <div className="portfolio-nav mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
+        <Link to="/" className="portfolio-brand" aria-label={person.name + ' home'}>YAD<span>.</span></Link>
         <nav aria-label="Main" className="hidden gap-5 text-sm lg:flex">{links}</nav>
         <div className="flex items-center gap-2">
-          <a className="hidden p-2 sm:block" aria-label="GitHub" href={person.links.github}><Github size={20} /></a>
-          <a className="hidden p-2 sm:block" aria-label="Google Scholar" href={person.links.scholar}><GraduationCap size={20} /></a>
-          <a className="hidden p-2 sm:block" aria-label="Email" href={email}><Mail size={20} /></a>
+          <a className="hidden p-2 xl:block" aria-label="GitHub" href={person.links.github}><Github size={18} /></a>
+          <a className="hidden p-2 xl:block" aria-label="Google Scholar" href={person.links.scholar}><GraduationCap size={18} /></a>
+          <button type="button" className="portfolio-mode" aria-pressed={mode === 'academic'} onClick={toggleMode}>Academic mode</button>
           {themeButton}
           {(youtubeTracks.length > 0 || tracks.length > 0) && <Suspense fallback={null}>
             <MusicPlayer />
