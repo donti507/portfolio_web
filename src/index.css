@@ -198,3 +198,27 @@
   from { transform: scaleY(0.4); }
   to { transform: scaleY(1); }
 }
+
+:root {
+  --color-surface: #f7f5ef;
+  --color-ink: #232421;
+  --color-muted: #565b54;
+  --color-line: #d7d4ca;
+  --color-primary: #a63a2b;
+  --color-primary-hover: #862b21;
+  --color-tint: #f1e8df;
+  --color-limits: #eeebe3;
+}
+:root[data-theme="dark"] {
+  --color-surface: #191b19;
+  --color-primary: #f39b87;
+  --color-primary-hover: #ffc2b3;
+  --color-on-primary: #271715;
+  --color-tint: #302622;
+}
+.portfolio-brand { color: var(--color-ink); white-space: nowrap; font: 600 1.5rem/1 var(--font-mono); letter-spacing: -.12em; }
+.portfolio-brand span { color: var(--color-primary); }
+.portfolio-mode { min-height: 42px; border: 1px solid var(--color-line); padding-inline: .62rem; white-space: nowrap; font: 500 .67rem/1 var(--font-mono); }
+.portfolio-mode:hover, .portfolio-mode[aria-pressed="true"] { color: var(--color-primary); background: var(--color-tint); }
+[data-experience="academic"] :is(button, a) { transition-property: background-color, color; }
+[data-experience="academic"] :is(button, a):active { transform: none; }

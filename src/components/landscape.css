@@ -1,0 +1,47 @@
+.field-notes {
+  position: relative; isolation: isolate; display: grid; align-items: start; overflow: hidden;
+  color: #242621; background: #e8d2ac; min-height: clamp(31rem, 50vw, 37rem);
+}
+.field-notes-land, .field-notes-mist, .field-notes-wind { position: absolute; inset: 0; pointer-events: none; }
+.field-notes-land { z-index: -3; }
+.field-notes-land img { width: 100%; height: 100%; object-fit: cover; object-position: center 54%; scale: 1.03; translate: calc(var(--scene-x, 0px) * -.5); transition: translate .4s ease-out; }
+.field-notes-copy { z-index: 1; padding: clamp(1.3rem, 5vw, 4rem); max-width: 35rem; }
+.field-notes-kicker { font: 500 .72rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .14em; }
+.field-notes .field-notes-copy h2 { font-size: clamp(2.6rem, 5.3vw, 4.7rem); max-width: 9em; margin: .55rem 0 .45rem; }
+.field-notes-copy p { font-size: .9rem; }
+.field-notes-controls { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+.field-notes-controls button { border: 1px solid #554d3e; background: #efdbb8e8; font-size: .74rem; min-height: 42px; padding: .42rem .65rem; }
+.field-notes-controls button:hover, .field-notes-controls button[aria-pressed="true"] { color: #fffaf0; background: #594334; }
+.field-notes-figure { position: absolute; z-index: -1; width: clamp(12rem, 26%, 20rem); bottom: 4%; right: 12%; translate: var(--scene-x, 0px); transition: translate .4s ease-out; transform-origin: 50% 95%; }
+.field-notes-breath { position: relative; transform-origin: 50% 94%; animation: field-breath 4.8s ease-in-out infinite; }
+.field-notes-figure img { width: 100%; height: auto; filter: drop-shadow(8px 14px 14px #22190c54); background: transparent !important; }
+.field-notes[data-greeted="true"] .field-notes-figure { transform: rotate(-2deg) translateY(-4px); }
+.field-notes[data-greeted="true"] .field-notes-breath { animation: field-greet .58s cubic-bezier(.15,.55,.25,1), field-breath 4.8s .58s ease-in-out infinite; }
+.field-notes-eye { opacity: 0; position: absolute; height: 1.4%; width: 3.5%; border-radius: 48%; border-bottom: 1px solid #412b23; background: #c99a73; transform: rotate(-20deg); animation: field-blink 7.4s infinite; }
+.field-notes-eye-near { left: 40.2%; top: 15.4%; }
+.field-notes-eye-far { left: 48.8%; top: 13.2%; width: 2.4%; }
+.field-notes-mist { z-index: -2; background: radial-gradient(ellipse at 42% 66%, #f6e8cd80, transparent 47%); animation: field-mist 20s alternate ease-in-out infinite; }
+.field-notes-wind i { position: absolute; top: 52%; left: 35%; width: 8px; height: 4px; background: #ad552c; border-radius: 80% 10%; opacity: 0; animation: field-leaf 8s linear infinite; }
+.field-notes-wind i:nth-child(2) { top: 47%; left: 51%; animation-delay: -2s; }
+.field-notes-wind i:nth-child(3) { top: 59%; left: 65%; animation-delay: -5s; }
+.field-notes-wind i:nth-child(4) { top: 65%; left: 22%; animation-delay: -3s; }
+.field-notes[data-playing="false"] :is(.field-notes-breath, .field-notes-eye, .field-notes-mist, .field-notes-wind i) { animation-play-state: paused; }
+@keyframes field-breath { 50% { transform: scale(1.009, 1.024); } }
+@keyframes field-greet { 36% { transform: translateY(-8px) rotate(2deg); } 75% { transform: translateY(2px) rotate(-1deg); } }
+@keyframes field-blink { 0%, 74%, 78%, 100% { opacity: 0; } 76% { opacity: 1; } }
+@keyframes field-mist { to { transform: translateX(12%) scale(1.2); opacity: .7; } }
+@keyframes field-leaf { 12%, 66% { opacity: .75; } to { opacity: 0; transform: translate(17vw, -2rem) rotate(175deg); } }
+@media (max-width: 650px) {
+  .field-notes { min-height: 34rem; }
+  .field-notes-land img { object-position: 64% center; }
+  .field-notes-figure { width: 13rem; bottom: 3%; right: 7%; }
+  .field-notes-copy { padding-right: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-notes :is(.field-notes-land img, .field-notes-figure) { translate: none; }
+  .field-notes[data-greeted="true"] .field-notes-figure { transform: none; }
+}
+@media (max-width: 650px) {
+  .field-notes-copy { width: 100%; max-width: none; background: linear-gradient(112deg, #f7e6c6d9, #f0d7b17d 76%, transparent); }
+  .field-notes .field-notes-copy h2 { max-width: 8em; }
+}

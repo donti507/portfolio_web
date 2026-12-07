@@ -1,0 +1,163 @@
+.fly-anatomy {
+  --anatomy-ink: #e7f2f2;
+  --anatomy-muted: #a4b9bf;
+  --anatomy-accent: #86eaf1;
+  --anatomy-line: #5d78805c;
+  --anatomy-display: #151f27;
+  position: relative;
+  min-width: 0;
+  color: var(--color-ink);
+}
+.fly-anatomy-stage {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #2d434d;
+  background: var(--anatomy-display);
+  color: var(--anatomy-ink);
+}
+.fly-anatomy-heading,
+.fly-anatomy-legend {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  padding: .8rem clamp(.8rem, 3vw, 1.65rem);
+  margin: 0;
+  z-index: 1;
+}
+.fly-anatomy-heading { border-bottom: 1px solid var(--anatomy-line); }
+.fly-anatomy-heading h2 {
+  margin: .2rem 0 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  line-height: 1;
+  letter-spacing: -.025em;
+  color: inherit;
+}
+.fly-anatomy-label,
+.fly-anatomy-coordinate,
+.fly-anatomy-legend {
+  font: .66rem/1.5 var(--font-mono, monospace);
+  letter-spacing: .045em;
+  color: var(--anatomy-muted);
+}
+.fly-anatomy-label { letter-spacing: .11em; text-transform: uppercase; }
+.fly-anatomy-label::before {
+  content: '';
+  display: inline-block;
+  margin-right: .55rem;
+  width: .43rem;
+  height: .43rem;
+  border-radius: 50%;
+  background: var(--anatomy-accent);
+  vertical-align: 1px;
+}
+.fly-anatomy-heading a { display: inline-flex; align-items: center; gap: .25rem; color: var(--anatomy-accent); font-size: .73rem; white-space: nowrap; text-decoration: underline; text-underline-offset: .22em; padding-block: .2rem; }
+.fly-anatomy-viewport {
+  position: relative;
+  overflow: hidden;
+  height: clamp(19rem, 43vw, 32rem);
+  background-color: #111a22;
+  background-image:
+    linear-gradient(#526a7418 1px, transparent 1px),
+    linear-gradient(90deg, #526a7418 1px, transparent 1px);
+  background-position: center;
+  background-size: 4.5rem 4.5rem;
+}
+.fly-anatomy--compact .fly-anatomy-viewport { height: clamp(17rem, 38vw, 29rem); }
+.fly-anatomy-viewport::before,
+.fly-anatomy-viewport::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 50% 0 auto;
+  border-top: 1px solid #81afbc40;
+}
+.fly-anatomy-viewport::after { inset: 0 auto 0 50%; border-top: 0; border-left: 1px solid #81afbc40; }
+.fly-anatomy-preview,
+.fly-anatomy-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fly-anatomy-preview { object-fit: contain; pointer-events: none; }
+:root[data-theme="dark"] img.fly-anatomy-preview { background: transparent; }
+.fly-anatomy-canvas { opacity: 0; pointer-events: none; }
+.fly-anatomy-canvas--ready {
+  opacity: 1;
+  touch-action: none;
+  cursor: grab;
+  pointer-events: auto;
+}
+.fly-anatomy-canvas--ready:focus-visible { outline: 2px solid var(--anatomy-accent); outline-offset: -3px; }
+.fly-anatomy-canvas--ready:active { cursor: grabbing; }
+.fly-anatomy-enter {
+  position: absolute;
+  inset: auto clamp(.7rem, 3vw, 1.4rem) 1rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .45rem .85rem;
+  border: 1px solid #7dbcc5;
+  background: #192832;
+  color: #e8f7f7;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+.fly-anatomy-enter:hover { background: #24404a; border-color: var(--anatomy-accent); }
+.fly-anatomy-coordinate { position: absolute; bottom: .65rem; right: .8rem; pointer-events: none; }
+.fly-anatomy-state {
+  position: absolute;
+  inset: auto .85rem .85rem;
+  width: fit-content;
+  max-width: calc(100% - 1.7rem);
+  padding: .45rem .65rem;
+  background: #16242e;
+  border: 1px solid #415d67;
+  font-size: .77rem;
+}
+.fly-anatomy-state button { color: var(--anatomy-accent); text-decoration: underline; padding-left: .3rem; }
+.fly-anatomy-legend { border-top: 1px solid var(--anatomy-line); }
+.fly-anatomy-instrument { border: 1px solid var(--color-line); border-top: 0; padding: .65rem clamp(.6rem, 2vw, 1.35rem) .9rem; }
+.fly-anatomy-toolrow, .fly-anatomy-families, .fly-anatomy-camera {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fly-anatomy-toolrow { justify-content: space-between; gap: .55rem 1rem; }
+.fly-anatomy-families { padding: .55rem 0; }
+.fly-anatomy-instrument button,
+.fly-anatomy-instrument select {
+  min-height: 2.65rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: .35rem .65rem;
+  font-size: .72rem;
+}
+.fly-anatomy-camera button { min-width: 2.65rem; display: grid; place-items: center; padding: .25rem; }
+.fly-anatomy-instrument button:hover { border-color: var(--color-primary); }
+.fly-anatomy-instrument button[aria-pressed="true"] { border-color: var(--color-primary); color: var(--color-primary); }
+.fly-anatomy-instrument button:disabled { opacity: .63; cursor: default; }
+.fly-anatomy-select { display: flex; align-items: center; gap: .45rem; max-width: 100%; font-size: .75rem; }
+.fly-anatomy-select select { max-width: min(100%, 15rem); min-width: 0; }
+.fly-anatomy-instrument p, .fly-anatomy-partners li { overflow-wrap: anywhere; }
+.fly-anatomy-note { font-size: .74rem; margin-block: .6rem 0; color: var(--color-muted); }
+.fly-anatomy-selection { border-top: 1px solid var(--color-line); margin-top: .65rem; padding-top: .3rem; }
+.fly-anatomy-connections { font-size: .83rem; }
+.fly-anatomy-connections > :is(label, p) { margin-top: .6rem; }
+.fly-anatomy-partners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .7rem;
+  margin-top: .55rem;
+}
+.fly-anatomy-partners h3 { font: 600 .78rem/1.4 var(--font-sans); }
+.fly-anatomy-partners li { display: flex; align-items: center; gap: .4rem; margin-top: .25rem; }
+.fly-anatomy-partners li button { text-align: left; }

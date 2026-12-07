@@ -36,6 +36,7 @@ export default function ProjectDetail() {
   }, [project]);
   if (!project) return <NotFound />;
   const index = publishedProjects.indexOf(project);
-  return <><ResearchExhibit slug={project.slug} title={project.title}/><ResearchEvidence key={project.slug} slug={project.slug}/><DeepDetail project={project} content={deepProjects[project.slug] ?? fromProject(project)}
-    previous={publishedProjects[index - 1]} next={publishedProjects[index + 1]} /></>;
+  return <DeepDetail project={project} content={deepProjects[project.slug] ?? fromProject(project)}
+    exhibit={<><ResearchExhibit key={project.slug} slug={project.slug} /><ResearchEvidence slug={project.slug} /></>}
+    previous={publishedProjects[index - 1]} next={publishedProjects[index + 1]} />;
 }

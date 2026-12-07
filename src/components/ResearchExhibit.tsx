@@ -1,14 +1,35 @@
-import {useEffect,useRef,useState} from 'react';
-const names:Record<string,string[]>={'fly-connectome':['Compass dynamics','Preferred direction','Coupling'],'connectometwin':['Reconstruction comparison','View separation','Perturbation'],'budgetaware-hpo':['Optimization landscape','Evaluation budget','Search step'],'physics-residual-aqa':['Physical trajectory','Time','Initial velocity'],'cyber-defense-generalization':['Network topology','Connectivity','Propagation'],'adni-brain-age':['Prediction residuals','Sample fraction','Noise']};
-export default function ResearchExhibit({slug,title}:{slug:string;title:string}){
- const labels=names[slug]??['Computational model','Exploration','Model parameter'];const ref=useRef<HTMLCanvasElement>(null);const [value,setValue]=useState(50),[parameter,setParameter]=useState(40),[playing,setPlaying]=useState(false),[chapter,setChapter]=useState(0),[angle,setAngle]=useState(.4);const drag=useRef<number|null>(null);
- useEffect(()=>{if(!playing)return;const id=setInterval(()=>setValue(v=>(v+1)%101),80);return()=>clearInterval(id)},[playing]);
- useEffect(()=>{const c=ref.current;if(!c)return;const g=c.getContext('2d');if(!g)return;
- const draw=()=>{const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);g.fillStyle='#242d31';g.fillRect(0,0,w,h);const s=Math.min(w,h)*.34;const p=(x:number,y:number,z:number):[number,number]=>[w/2+s*(x*Math.cos(angle)-z*Math.sin(angle)),h/2+s*(y*.8+(x*Math.sin(angle)+z*Math.cos(angle))*.36)];const line=(a:number[],b:number[],color:string)=>{g.strokeStyle=color;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};const dot=(a:number[],r:number,color:string)=>{g.fillStyle=color;g.beginPath();g.arc(a[0],a[1],r,0,Math.PI*2);g.fill()};
- if(slug==='budgetaware-hpo'){const f=(x:number,z:number)=>.35*(x*x+z*z)+.22*Math.sin(5*x)*Math.cos(5*z);for(let i=0;i<=24;i++)for(let j=0;j<=24;j++){const x=i/12-1,z=j/12-1,y=-f(x,z);const a=p(x,y,z);if(i<24)line(a,p(x+1/12,-f(x+1/12,z),z),'#76bcb8');if(j<24)line(a,p(x,-f(x,z+1/12),z+1/12),'#76bcb8')}let prev:number[]|null=null;for(let i=0;i<=value;i++){const t=i/100,x=(1-t)*Math.cos(i*.19+parameter*.03),z=(1-t)*Math.sin(i*.19);const a=p(x,-f(x,z)-.025,z);if(prev)line(prev,a,'#f4b39b');dot(a,2,'#f4b39b');prev=a}}
- else if(slug==='fly-connectome'||slug==='connectometwin'){const twin=slug==='connectometwin';for(let k=0;k<(twin?2:1);k++){const pts=Array.from({length:96},(_,i)=>{const a=i/96*Math.PI*2;return p(Math.cos(a)*(twin?.55:.95)+(twin?(k? .72:-.72):0),.12*Math.sin(a*3+k*parameter*.04),Math.sin(a)*(twin?.55:.95))});pts.forEach((a,i)=>{line(a,pts[(i+1)%96],'#8db4b477');if(i%3===0)line(a,pts[(i+7+k*Math.round(parameter/12))%96],'#8db4b444');const active=Math.cos(i/96*Math.PI*2-value/100*Math.PI*2)> .8;dot(a,active?3:1.6,active?'#f4b39b':'#dce8e7')})}}
- else if(slug==='physics-residual-aqa'){let prev:number[]|null=null;for(let i=0;i<=100;i++){const t=i/100;const a=p(t*2-1,-(parameter/100*4*t-2*t*t),0);if(prev)line(prev,a,'#8bd2cc');if(i===value)dot(a,7,'#f4b39b');prev=a}}
- else {const pts=Array.from({length:80},(_,i)=>p(Math.sin(i*2.39),Math.cos(i*1.73)*.8,Math.sin(i*.83)));pts.forEach((a,i)=>{if(slug!=='adni-brain-age'&&i<parameter)line(a,pts[(i*7+13)%80],'#8db4b455');dot(a,i<value*.8?3:1.5,i<value*.8?'#8bd2cc':'#e9e9e0')})}
- };draw();const ro=new ResizeObserver(draw);ro.observe(c);return()=>ro.disconnect()},[slug,value,parameter,angle]);
- return <section className="yad-exhibit" aria-label="Interactive illustrative research exhibit"><div className="yad-exhibit-grid"><div><p>INTERACTIVE STUDY / {String(chapter+1).padStart(2,'0')}</p><h2>{labels[0]}</h2><p>{title}</p><p>{['Explore the conceptual geometry. Drag to rotate.','Adjust the controls to examine changes in this illustrative model.','This demonstration is not measured data; consult the research results below.'][chapter]}</p><div className="flex flex-wrap gap-2">{['Explore','Parameters','Interpretation'].map((n,i)=><button key={n} aria-pressed={chapter===i} onClick={()=>setChapter(i)}>{n}</button>)}</div></div><div><canvas ref={ref} aria-label="Illustrative model visualization" onPointerDown={e=>{drag.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(drag.current!==null){const dx=e.clientX-drag.current;setAngle(a=>a+dx*.012);drag.current=e.clientX}}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}/><label>{labels[1]}: {value}<input type="range" min="0" max="100" value={value} onChange={e=>setValue(+e.target.value)}/></label><label>{labels[2]}: {parameter}<input type="range" min="0" max="100" value={parameter} onChange={e=>setParameter(+e.target.value)}/></label><div className="flex gap-2"><button onClick={()=>setPlaying(p=>!p)}>{playing?'Pause':'Play'}</button><button onClick={()=>{setPlaying(false);setValue(50);setParameter(40);setAngle(.4)}}>Reset</button><button onClick={()=>setAngle(a=>a+.3)}>Rotate</button></div></div></div><p className="text-xs mt-4">Procedural illustration — not experimental results or validated simulation.</p></section>
+import { lazy, Suspense } from 'react';
+import { useExperience } from './ExperienceMode';
+import { Study } from './exhibits/Study';
+
+const FlyAnatomy = lazy(() => import('./anatomy/FlyAnatomy'));
+const ChessFly = lazy(() => import('./exhibits/ChessFly'));
+const Comparison = lazy(() => import('./exhibits/ConnectomeComparison'));
+const PosePhase = lazy(() => import('./exhibits/PosePhase'));
+const NeuroModules = lazy(() => import('./exhibits/NeuroModules'));
+const BudgetStudy = lazy(() => import('./exhibits/BudgetStudy'));
+const DefenseStudy = lazy(() => import('./exhibits/DefenseStudy'));
+const MethodsExhibit = lazy(() => import('./exhibits/MethodsExhibit'));
+
+export default function ResearchExhibit({ slug }: { slug: string }) {
+  const { mode } = useExperience();
+  const experience = mode === 'experience';
+  let exhibit;
+  switch (slug) {
+    case 'neuroos':
+      exhibit = <>{experience && <FlyAnatomy title="The fly compass anatomy" />}<NeuroModules /></>;
+      break;
+    case 'connectometwin':
+      exhibit = <>{experience && <FlyAnatomy title="FlyWire compass reconstruction" />}<Comparison /></>;
+      break;
+    case 'chessfly':
+    case 'fly-connectome':
+      exhibit = <ChessFly key={mode} academic={!experience} />;
+      break;
+    case 'budgetaware-hpo': exhibit = <BudgetStudy />; break;
+    case 'physics-residual-aqa': exhibit = <PosePhase />; break;
+    case 'cyber-defense-generalization': exhibit = <DefenseStudy />; break;
+    default: exhibit = <MethodsExhibit slug={slug} />;
+  }
+  return exhibit ? <Suspense fallback={<Study title="Loading exhibit"><p role="status">Loading the research exhibit…</p></Study>}>{exhibit}</Suspense> : null;
 }

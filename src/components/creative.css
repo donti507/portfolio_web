@@ -1,29 +1,34 @@
-:root{--creative-accent:#a33c32}
-.yad-kinetic{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.045em}
-.yad-kinetic span{display:inline-block;white-space:pre;transition:transform .35s cubic-bezier(.2,1.7,.5,1),color .2s}
-.yad-kinetic span:hover{transform:translateY(-.15em) rotate(-5deg);color:var(--creative-accent)}
-main button,header button,main a,header a{transition:transform .22s cubic-bezier(.2,1.5,.5,1),background-color .2s,color .2s}
-main button:active,header button:active,main a:active{transform:scale(.94)}
-main a:focus-visible,main button:focus-visible{outline:2px solid #a33c32;outline-offset:4px}
-header nav a{position:relative;text-decoration:none}
-header nav a:after{content:'';position:absolute;bottom:2px;left:0;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
-header nav a:hover:after,header nav a[aria-current=page]:after{transform:scaleX(1)}
-.yad-impact{position:fixed;pointer-events:none;z-index:100;left:var(--x);top:var(--y);width:12px;height:12px;border:2px solid #b74939;border-radius:50%;animation:yad-impact .48s ease-out forwards}
-@keyframes yad-impact{from{transform:translate(-50%,-50%) scale(.3);opacity:.9}to{transform:translate(-50%,-50%) scale(7);opacity:0}}
-.yad-exhibit{margin:0 auto 3rem;max-width:1120px;background:#242d31;color:#f5f2eb;padding:clamp(16px,4vw,48px);border-radius:4px}
-.yad-exhibit h2{font:400 clamp(2rem,4vw,3.8rem)/1.1 Georgia,serif;color:inherit}
-.yad-exhibit p{color:#d1dddd}
-.yad-exhibit canvas{width:100%;height:clamp(260px,40vw,480px);display:block;touch-action:none}
-.yad-exhibit button{border:1px solid #839b9b;padding:8px 14px;color:inherit;background:transparent}
-.yad-exhibit button[aria-pressed=true]{background:#b9e2df;color:#172528}
-.yad-exhibit input{accent-color:#83d2ca;width:100%}
-.yad-exhibit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center}
-@media(max-width:700px){.yad-exhibit-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.yad-kinetic span,main button,header button,main a,header a,header nav a:after{transition:none!important;transform:none!important}.yad-impact{display:none}}
+.portfolio-nav nav a { position: relative; text-decoration: none; }
+.portfolio-nav nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.portfolio-nav nav a:is(:hover, :focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
 
-.yad-kinetic,.yad-exhibit h2,.yad-landscape h2{font-family:Newsreader,Georgia,serif}
-.yad-landscape{position:relative;overflow:hidden;background:#efede4;color:#252927;min-height:300px;display:grid;grid-template-columns:1fr 1.4fr;align-items:center}
-.yad-landscape-copy{padding:32px;z-index:1}.yad-landscape h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.05}.yad-landscape button{border:1px solid currentColor;padding:8px 12px;margin-top:12px}.yad-landscape svg{width:100%;height:auto;align-self:end}.yad-companion>g{animation:yad-float 3s ease-in-out infinite}.yad-eyes{transform-origin:center;animation:yad-blink 5s infinite}.yad-leaf{animation:yad-drift 7s linear infinite}.yad-tree{transform-origin:690px 200px;animation:yad-wind 4s ease-in-out infinite}
-@keyframes yad-float{50%{transform:translateY(-12px)}}@keyframes yad-blink{95%{transform:scaleY(1)}97%{transform:scaleY(.1)}100%{transform:scaleY(1)}}@keyframes yad-drift{from{transform:translate(-20px,-30px);opacity:0}20%{opacity:1}to{transform:translate(100px,100px) rotate(25deg);opacity:0}}@keyframes yad-wind{50%{transform:rotate(3deg)}}
-@media(max-width:700px){.yad-landscape{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.yad-landscape *{animation:none!important;transform:none!important}}
+@media (prefers-reduced-motion: no-preference) {
+  [data-experience="experience"] .impact-action { transition: transform .24s cubic-bezier(.15,1.55,.45,1), background-color .18s, color .18s; }
+  [data-experience="experience"] .impact-action:active { transform: scale(.96); }
+  [data-experience="experience"] .portfolio-nav nav a::after { transition: transform .22s ease-out; }
+  .yad-impact {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    left: var(--x);
+    top: var(--y);
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 50%;
+    animation: yad-impact .48s ease-out forwards;
+  }
+  @keyframes yad-impact {
+    from { transform: translate(-50%, -50%) scale(.3); opacity: .8; }
+    to { transform: translate(-50%, -50%) scale(6); opacity: 0; }
+  }
+}

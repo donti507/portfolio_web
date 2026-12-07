@@ -1,0 +1,1688 @@
+[
+  {
+    "model": "vitpose",
+    "phase": "takeoff",
+    "n": 111,
+    "median": 7.8596338043450995,
+    "frame": "01_035_takeoff.png",
+    "points": [
+      {
+        "joint": "r_shoulder",
+        "label": [
+          559.85,
+          257.57
+        ],
+        "prediction": [
+          567.28,
+          256.47
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          605.15,
+          193.1
+        ],
+        "prediction": [
+          596.39,
+          208.94
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          556.37,
+          212.27
+        ],
+        "prediction": [
+          564.87,
+          209.62
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          605.15,
+          144.32
+        ],
+        "prediction": [
+          609.12,
+          174.31
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          559.85,
+          168.71
+        ],
+        "prediction": [
+          553.7,
+          168.47
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          537.21,
+          381.27
+        ],
+        "prediction": [
+          547.09,
+          382.98
+        ]
+      },
+      {
+        "joint": "l_knee",
+        "label": [
+          612.12,
+          466.64
+        ],
+        "prediction": [
+          607.95,
+          463.06
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          507.59,
+          470.13
+        ],
+        "prediction": [
+          507.34,
+          468.79
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          624.32,
+          543.3
+        ],
+        "prediction": [
+          618.58,
+          546.31
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          446.61,
+          513.68
+        ],
+        "prediction": [
+          447.51,
+          528.97
+        ]
+      }
+    ]
+  },
+  {
+    "model": "rtmpose",
+    "phase": "takeoff",
+    "n": 111,
+    "median": 8.046237073196345,
+    "frame": "01_035_takeoff.png",
+    "points": [
+      {
+        "joint": "r_shoulder",
+        "label": [
+          559.85,
+          257.57
+        ],
+        "prediction": [
+          560.99,
+          254.63
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          605.15,
+          193.1
+        ],
+        "prediction": [
+          600.75,
+          205.46
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          556.37,
+          212.27
+        ],
+        "prediction": [
+          560.99,
+          207.55
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          605.15,
+          144.32
+        ],
+        "prediction": [
+          609.12,
+          165.7
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          559.85,
+          168.71
+        ],
+        "prediction": [
+          553.67,
+          162.56
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          537.21,
+          381.27
+        ],
+        "prediction": [
+          543.2,
+          388.55
+        ]
+      },
+      {
+        "joint": "l_knee",
+        "label": [
+          612.12,
+          466.64
+        ],
+        "prediction": [
+          609.12,
+          457.61
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          507.59,
+          470.13
+        ],
+        "prediction": [
+          508.68,
+          465.98
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          624.32,
+          543.3
+        ],
+        "prediction": [
+          615.4,
+          535.03
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          446.61,
+          513.68
+        ],
+        "prediction": [
+          453.22,
+          522.48
+        ]
+      }
+    ]
+  },
+  {
+    "model": "nsaqa",
+    "phase": "takeoff",
+    "n": 111,
+    "median": 7.731813353185734,
+    "frame": "01_035_takeoff.png",
+    "points": [
+      {
+        "joint": "r_shoulder",
+        "label": [
+          559.85,
+          257.57
+        ],
+        "prediction": [
+          564.13,
+          251.49
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          605.15,
+          193.1
+        ],
+        "prediction": [
+          585.05,
+          213.83
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          556.37,
+          212.27
+        ],
+        "prediction": [
+          568.31,
+          213.83
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          605.15,
+          144.32
+        ],
+        "prediction": [
+          610.16,
+          167.79
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          559.85,
+          168.71
+        ],
+        "prediction": [
+          551.57,
+          163.6
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          537.21,
+          381.27
+        ],
+        "prediction": [
+          551.57,
+          381.23
+        ]
+      },
+      {
+        "joint": "l_knee",
+        "label": [
+          612.12,
+          466.64
+        ],
+        "prediction": [
+          605.98,
+          456.56
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          507.59,
+          470.13
+        ],
+        "prediction": [
+          509.72,
+          460.75
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          624.32,
+          543.3
+        ],
+        "prediction": [
+          618.53,
+          540.27
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          446.61,
+          513.68
+        ],
+        "prediction": [
+          446.94,
+          523.52
+        ]
+      }
+    ]
+  },
+  {
+    "model": "vitpose",
+    "phase": "early",
+    "n": 100,
+    "median": 7.866168548388481,
+    "frame": "26_079_early.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          307.33,
+          243.83
+        ],
+        "prediction": [
+          298.67,
+          233.95
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          284.33,
+          214.83
+        ],
+        "prediction": [
+          297.53,
+          231.52
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          323.33,
+          260.83
+        ],
+        "prediction": [
+          310.9,
+          243.85
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          291.33,
+          186.83
+        ],
+        "prediction": [
+          321.15,
+          181.71
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          313.33,
+          178.83
+        ],
+        "prediction": [
+          313.75,
+          180.43
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          343.33,
+          195.83
+        ],
+        "prediction": [
+          331.22,
+          183.71
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          325.33,
+          179.83
+        ],
+        "prediction": [
+          334.03,
+          183.02
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          408.33,
+          148.83
+        ],
+        "prediction": [
+          318.08,
+          254.12
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          402.33,
+          130.83
+        ],
+        "prediction": [
+          401.93,
+          142.41
+        ]
+      }
+    ]
+  },
+  {
+    "model": "rtmpose",
+    "phase": "early",
+    "n": 100,
+    "median": 8.712159391606825,
+    "frame": "26_079_early.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          307.33,
+          243.83
+        ],
+        "prediction": [
+          292.51,
+          233.4
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          284.33,
+          214.83
+        ],
+        "prediction": [
+          290.18,
+          235.73
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          323.33,
+          260.83
+        ],
+        "prediction": [
+          293.9,
+          187.76
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          291.33,
+          186.83
+        ],
+        "prediction": [
+          293.9,
+          187.76
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          313.33,
+          178.83
+        ],
+        "prediction": [
+          318.13,
+          180.3
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          343.33,
+          195.83
+        ],
+        "prediction": [
+          333.5,
+          186.82
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          325.33,
+          179.83
+        ],
+        "prediction": [
+          335.83,
+          188.69
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          408.33,
+          148.83
+        ],
+        "prediction": [
+          400.11,
+          143.04
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          402.33,
+          130.83
+        ],
+        "prediction": [
+          399.64,
+          144.43
+        ]
+      }
+    ]
+  },
+  {
+    "model": "nsaqa",
+    "phase": "early",
+    "n": 100,
+    "median": 8.04217064307748,
+    "frame": "26_079_early.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          307.33,
+          243.83
+        ],
+        "prediction": [
+          301.59,
+          241.09
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          284.33,
+          214.83
+        ],
+        "prediction": [
+          289.01,
+          211.74
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          323.33,
+          260.83
+        ],
+        "prediction": [
+          315.56,
+          249.48
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          291.33,
+          186.83
+        ],
+        "prediction": [
+          291.81,
+          186.59
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          313.33,
+          178.83
+        ],
+        "prediction": [
+          314.17,
+          179.6
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          343.33,
+          195.83
+        ],
+        "prediction": [
+          342.11,
+          192.18
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          325.33,
+          179.83
+        ],
+        "prediction": [
+          329.54,
+          181.0
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          408.33,
+          148.83
+        ],
+        "prediction": [
+          402.2,
+          148.86
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          402.33,
+          130.83
+        ],
+        "prediction": [
+          399.41,
+          144.67
+        ]
+      }
+    ]
+  },
+  {
+    "model": "vitpose",
+    "phase": "peak",
+    "n": 79,
+    "median": 10.377840855804441,
+    "frame": "17_159_peak.png",
+    "points": [
+      {
+        "joint": "r_shoulder",
+        "label": [
+          667.88,
+          318.55
+        ],
+        "prediction": [
+          669.38,
+          319.5
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          748.02,
+          316.81
+        ],
+        "prediction": [
+          729.75,
+          299.72
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          727.11,
+          297.64
+        ],
+        "prediction": [
+          731.86,
+          316.93
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          772.41,
+          269.76
+        ],
+        "prediction": [
+          762.93,
+          279.59
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          793.32,
+          302.87
+        ],
+        "prediction": [
+          790.31,
+          308.84
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          605.15,
+          419.6
+        ],
+        "prediction": [
+          618.27,
+          417.88
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          605.15,
+          502.07
+        ],
+        "prediction": [
+          608.56,
+          495.72
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          598.19,
+          563.05
+        ],
+        "prediction": [
+          583.98,
+          566.65
+        ]
+      }
+    ]
+  },
+  {
+    "model": "rtmpose",
+    "phase": "peak",
+    "n": 79,
+    "median": 10.406363163699405,
+    "frame": "17_159_peak.png",
+    "points": [
+      {
+        "joint": "r_shoulder",
+        "label": [
+          667.88,
+          318.55
+        ],
+        "prediction": [
+          675.98,
+          322.34
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          748.02,
+          316.81
+        ],
+        "prediction": [
+          723.65,
+          301.33
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          727.11,
+          297.64
+        ],
+        "prediction": [
+          734.16,
+          320.72
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          772.41,
+          269.76
+        ],
+        "prediction": [
+          766.48,
+          280.32
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          793.32,
+          302.87
+        ],
+        "prediction": [
+          785.87,
+          305.37
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          605.15,
+          419.6
+        ],
+        "prediction": [
+          617.0,
+          417.68
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          605.15,
+          502.07
+        ],
+        "prediction": [
+          608.11,
+          495.25
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          598.19,
+          563.05
+        ],
+        "prediction": [
+          585.49,
+          564.73
+        ]
+      }
+    ]
+  },
+  {
+    "model": "nsaqa",
+    "phase": "peak",
+    "n": 79,
+    "median": 8.737089940415348,
+    "frame": "17_159_peak.png",
+    "points": [
+      {
+        "joint": "r_shoulder",
+        "label": [
+          667.88,
+          318.55
+        ],
+        "prediction": [
+          678.6,
+          316.14
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          748.02,
+          316.81
+        ],
+        "prediction": [
+          723.88,
+          301.05
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          727.11,
+          297.64
+        ],
+        "prediction": [
+          729.92,
+          316.14
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          772.41,
+          269.76
+        ],
+        "prediction": [
+          775.19,
+          264.83
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          793.32,
+          302.87
+        ],
+        "prediction": [
+          793.3,
+          307.09
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          605.15,
+          419.6
+        ],
+        "prediction": [
+          618.24,
+          415.75
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          605.15,
+          502.07
+        ],
+        "prediction": [
+          612.2,
+          485.17
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          598.19,
+          563.05
+        ],
+        "prediction": [
+          582.02,
+          569.68
+        ]
+      }
+    ]
+  },
+  {
+    "model": "vitpose",
+    "phase": "rot1",
+    "n": 115,
+    "median": 14.140693223960378,
+    "frame": "01_008_rot1.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          566.82,
+          208.78
+        ],
+        "prediction": [
+          572.72,
+          221.84
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          626.06,
+          222.72
+        ],
+        "prediction": [
+          619.43,
+          223.0
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          669.62,
+          247.11
+        ],
+        "prediction": [
+          562.0,
+          191.02
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          556.37,
+          182.65
+        ],
+        "prediction": [
+          672.56,
+          241.67
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          589.47,
+          153.03
+        ],
+        "prediction": [
+          579.26,
+          167.74
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          699.24,
+          215.75
+        ],
+        "prediction": [
+          692.63,
+          213.42
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          652.2,
+          308.09
+        ],
+        "prediction": [
+          627.69,
+          331.21
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          619.09,
+          327.26
+        ],
+        "prediction": [
+          650.52,
+          315.78
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          711.43,
+          361.52
+        ],
+        "prediction": [
+          709.75,
+          377.49
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          767.19,
+          412.63
+        ],
+        "prediction": [
+          770.98,
+          420.79
+        ]
+      }
+    ]
+  },
+  {
+    "model": "rtmpose",
+    "phase": "rot1",
+    "n": 115,
+    "median": 14.572281331575835,
+    "frame": "01_008_rot1.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          566.82,
+          208.78
+        ],
+        "prediction": [
+          576.74,
+          222.7
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          626.06,
+          222.72
+        ],
+        "prediction": [
+          618.83,
+          223.54
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          669.62,
+          247.11
+        ],
+        "prediction": [
+          585.16,
+          242.06
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          556.37,
+          182.65
+        ],
+        "prediction": [
+          672.7,
+          242.06
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          589.47,
+          153.03
+        ],
+        "prediction": [
+          685.33,
+          214.28
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          699.24,
+          215.75
+        ],
+        "prediction": [
+          693.75,
+          210.91
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          652.2,
+          308.09
+        ],
+        "prediction": [
+          640.72,
+          326.23
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          619.09,
+          327.26
+        ],
+        "prediction": [
+          655.87,
+          319.5
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          711.43,
+          361.52
+        ],
+        "prediction": [
+          708.9,
+          378.42
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          767.19,
+          412.63
+        ],
+        "prediction": [
+          770.34,
+          421.35
+        ]
+      }
+    ]
+  },
+  {
+    "model": "nsaqa",
+    "phase": "rot1",
+    "n": 115,
+    "median": 11.84920941433831,
+    "frame": "01_008_rot1.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          566.82,
+          208.78
+        ],
+        "prediction": [
+          572.51,
+          215.89
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          626.06,
+          222.72
+        ],
+        "prediction": [
+          627.22,
+          224.53
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          669.62,
+          247.11
+        ],
+        "prediction": [
+          563.87,
+          187.09
+        ]
+      },
+      {
+        "joint": "r_elbow",
+        "label": [
+          556.37,
+          182.65
+        ],
+        "prediction": [
+          673.3,
+          241.81
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          589.47,
+          153.03
+        ],
+        "prediction": [
+          595.55,
+          158.3
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          699.24,
+          215.75
+        ],
+        "prediction": [
+          687.7,
+          218.77
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          652.2,
+          308.09
+        ],
+        "prediction": [
+          627.22,
+          331.08
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          619.09,
+          327.26
+        ],
+        "prediction": [
+          647.38,
+          313.8
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          711.43,
+          361.52
+        ],
+        "prediction": [
+          702.1,
+          368.52
+        ]
+      },
+      {
+        "joint": "r_ankle",
+        "label": [
+          767.19,
+          412.63
+        ],
+        "prediction": [
+          768.33,
+          417.48
+        ]
+      }
+    ]
+  },
+  {
+    "model": "vitpose",
+    "phase": "rot2",
+    "n": 35,
+    "median": 17.235213393564866,
+    "frame": "02_031_rot2.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          706.21,
+          381.27
+        ],
+        "prediction": [
+          409.95,
+          648.05
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          678.33,
+          346.42
+        ],
+        "prediction": [
+          368.63,
+          649.74
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          655.68,
+          388.24
+        ],
+        "prediction": [
+          415.97,
+          676.12
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          626.06,
+          348.17
+        ],
+        "prediction": [
+          407.76,
+          697.73
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          606.9,
+          311.58
+        ],
+        "prediction": [
+          371.78,
+          706.25
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          667.88,
+          440.51
+        ],
+        "prediction": [
+          405.17,
+          706.72
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          645.23,
+          409.15
+        ],
+        "prediction": [
+          378.84,
+          708.62
+        ]
+      },
+      {
+        "joint": "l_knee",
+        "label": [
+          580.76,
+          402.18
+        ],
+        "prediction": [
+          406.56,
+          719.11
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          598.19,
+          395.21
+        ],
+        "prediction": [
+          406.17,
+          718.71
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          507.59,
+          355.14
+        ],
+        "prediction": [
+          405.46,
+          711.27
+        ]
+      }
+    ]
+  },
+  {
+    "model": "rtmpose",
+    "phase": "rot2",
+    "n": 35,
+    "median": 22.061287709032637,
+    "frame": "02_031_rot2.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          706.21,
+          381.27
+        ],
+        "prediction": [
+          412.32,
+          641.18
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          678.33,
+          346.42
+        ],
+        "prediction": [
+          370.18,
+          641.18
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          655.68,
+          388.24
+        ],
+        "prediction": [
+          414.18,
+          673.09
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          626.06,
+          348.17
+        ],
+        "prediction": [
+          414.8,
+          681.77
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          606.9,
+          311.58
+        ],
+        "prediction": [
+          367.09,
+          681.77
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          667.88,
+          440.51
+        ],
+        "prediction": [
+          403.33,
+          678.05
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          645.23,
+          409.15
+        ],
+        "prediction": [
+          377.31,
+          691.37
+        ]
+      },
+      {
+        "joint": "l_knee",
+        "label": [
+          580.76,
+          402.18
+        ],
+        "prediction": [
+          404.26,
+          650.17
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          598.19,
+          395.21
+        ],
+        "prediction": [
+          393.73,
+          650.79
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          507.59,
+          355.14
+        ],
+        "prediction": [
+          394.35,
+          711.2
+        ]
+      }
+    ]
+  },
+  {
+    "model": "nsaqa",
+    "phase": "rot2",
+    "n": 35,
+    "median": 18.50288947453627,
+    "frame": "02_031_rot2.png",
+    "points": [
+      {
+        "joint": "l_shoulder",
+        "label": [
+          706.21,
+          381.27
+        ],
+        "prediction": [
+          397.14,
+          710.89
+        ]
+      },
+      {
+        "joint": "r_shoulder",
+        "label": [
+          678.33,
+          346.42
+        ],
+        "prediction": [
+          403.33,
+          704.7
+        ]
+      },
+      {
+        "joint": "l_elbow",
+        "label": [
+          655.68,
+          388.24
+        ],
+        "prediction": [
+          405.81,
+          671.24
+        ]
+      },
+      {
+        "joint": "l_wrist",
+        "label": [
+          626.06,
+          348.17
+        ],
+        "prediction": [
+          408.29,
+          652.65
+        ]
+      },
+      {
+        "joint": "r_wrist",
+        "label": [
+          606.9,
+          311.58
+        ],
+        "prediction": [
+          408.29,
+          657.6
+        ]
+      },
+      {
+        "joint": "l_hip",
+        "label": [
+          667.88,
+          440.51
+        ],
+        "prediction": [
+          412.01,
+          661.32
+        ]
+      },
+      {
+        "joint": "r_hip",
+        "label": [
+          645.23,
+          409.15
+        ],
+        "prediction": [
+          408.29,
+          652.65
+        ]
+      },
+      {
+        "joint": "l_knee",
+        "label": [
+          580.76,
+          402.18
+        ],
+        "prediction": [
+          400.86,
+          653.89
+        ]
+      },
+      {
+        "joint": "r_knee",
+        "label": [
+          598.19,
+          395.21
+        ],
+        "prediction": [
+          397.14,
+          657.6
+        ]
+      },
+      {
+        "joint": "l_ankle",
+        "label": [
+          507.59,
+          355.14
+        ],
+        "prediction": [
+          384.13,
+          576.43
+        ]
+      }
+    ]
+  }
+]

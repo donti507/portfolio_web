@@ -1,11 +1,30 @@
-import {useState} from 'react';
-import {researchEvidence} from '../data/researchEvidence';
-export default function ResearchEvidence({slug}:{slug:string}){
- const source=researchEvidence[slug];const [selected,setSelected]=useState(0);
- if(!source)return null;
- const [header,...rows]=source.csv.trim().split(/\r?\n/).map(line=>line.split(','));
- const numeric=header.map((name,i)=>({name,i})).filter(({i})=>rows.every(r=>r[i]!==''&&Number.isFinite(Number(r[i]))));
- const metric=numeric[selected]??numeric[0];if(!metric)return null;
- const values=rows.map(r=>Number(r[metric.i]));const max=Math.max(...values.map(Math.abs),1e-12);
- return <section className="yad-exhibit"><p>EXPERIMENTAL EVIDENCE / SOURCE SNAPSHOT</p><h2>Explore the measured results.</h2><label>Metric <select value={selected} onChange={e=>setSelected(Number(e.target.value))}>{numeric.map((m,i)=><option key={m.i} value={i}>{m.name}</option>)}</select></label><div style={{display:'grid',gap:12,margin:'24px 0'}}>{rows.map((r,i)=><div key={i}><div style={{display:'flex',justifyContent:'space-between',gap:12}}><span>{r[0]}{slug==='cyber-defense-generalization'?' / '+r[2]:''}</span><span>{r[metric.i]}</span></div><div style={{height:12,background:'#ffffff15',position:'relative'}}><div style={{position:'absolute',left:values[i]<0?(50-50*Math.abs(values[i])/max)+'%':'50%',width:50*Math.abs(values[i])/max+'%',height:'100%',background:values[i]<0?'#e7a58d':'#83d2ca',transition:'width .35s,left .35s'}}/></div></div>)}</div><details><summary>Original source values</summary><div style={{overflowX:'auto'}}><table><thead><tr>{header.map((h,i)=><th key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div></details><p>Source: <a href={'https://github.com/donti507/'+source.repo+'/blob/main/'+source.path}>{source.repo} / {source.path}</a>. Snapshot blob: {source.sha}. {slug==='cyber-defense-generalization'?'Single-seed results; not a multiseed estimate.':''} Values are reproduced without modification.</p></section>
+import { researchEvidence } from '../data/researchEvidence';
+import { Study, StudyTable } from './exhibits/Study';
+
+export default function ResearchEvidence({ slug }: { slug: string }) {
+  if (slug !== 'chessfly' && slug !== 'fly-connectome') return null;
+  const source = researchEvidence['fly-connectome'];
+  const rows = source.csv.trim().split('\n').slice(1).map(row => {
+    const [label, estimate, low, high] = row.split(',');
+    return { label, estimate: Number(estimate), low: Number(low), high: Number(high) };
+  });
+  const x = (value: number) => 48 + (value + .02) / .13 * 330;
+  const ticks = [-.02, 0, .025, .05, .075, .1];
+  return <Study title="Darkness and the drift estimate" kind="DANDI 000289 · measured diffusion">
+    <p>Compass imaging estimates the diffusion coefficient D from mean-squared displacement. The source fits 2Dt + 2σ² and bootstraps across flies.</p>
+    <svg className="study-plate" viewBox="0 0 420 150" role="img" aria-label="Drift estimates and bootstrap intervals; darkness-minus-bright interval crosses zero">
+      <line x1={x(0)} x2={x(0)} y1="15" y2="118" stroke="var(--study-warm)" strokeDasharray="3 3" />
+      {rows.map((row, index) => <g key={row.label} transform={`translate(0,${30 + index * 36})`}>
+        <line x1={x(row.low)} x2={x(row.high)} stroke="var(--study-accent)" strokeWidth="2" />
+        <circle cx={x(row.estimate)} r="5" fill="var(--study-accent)" />
+        <text x="8" y="4">{index + 1}</text>
+      </g>)}
+      {ticks.map(tick => <text x={x(tick)} y="140" key={tick} textAnchor="middle">{tick}</text>)}
+    </svg>
+    <StudyTable title="Diffusion coefficient estimates and 95% bootstrap intervals in rad²/s"
+      header={['Condition', 'Estimate (rad²/s)', '95% bootstrap interval']}
+      rows={rows.map((row, index) => [`${index + 1}. ${row.label}`, row.estimate.toFixed(4), `${row.low.toFixed(4)} to ${row.high.toFixed(4)}`])} />
+    <p className="study-note">The darkness-minus-bright interval includes zero. This analysis does not establish a nonzero difference for that contrast.</p>
+    <p className="study-copy"><a href="https://github.com/donti507/chessfly/blob/c33db9f6fe3d672c89af2d3ddad84c3dc15b976e/new_study/results/drift_final_numbers.csv">Pinned diffusion results</a> · <a href="https://dandiarchive.org/dandiset/000289">DANDI 000289</a></p>
+  </Study>;
 }

@@ -1,2 +1,53 @@
-import {useState} from 'react';
-export default function LivingLandscape(){const [awake,setAwake]=useState(false);const [offset,setOffset]=useState(0);return <section className="yad-landscape" onPointerMove={e=>{const b=e.currentTarget.getBoundingClientRect();setOffset((e.clientX-b.left)/b.width*20-10)}} onPointerLeave={()=>setOffset(0)}><div className="yad-landscape-copy"><p>FIELD NOTES</p><h2>Curiosity is a way of life.</h2><p>A quiet moment between experiments.</p><button aria-pressed={awake} onClick={()=>setAwake(a=>!a)}>{awake?'Let the companion rest':'Wake the companion'}</button></div><svg viewBox="0 0 800 340" role="img" aria-label="Original stylized ink mountains and floating robot companion"><g style={{transform:'translateX('+offset*.4+'px)'}} fill="#b9b8af"><path d="M0 250L140 85 210 170 320 35 460 190 580 72 800 245V340H0Z"/></g><g style={{transform:'translateX('+offset+'px)'}} fill="#777b75"><path d="M0 285L110 175 190 238 330 115 450 250 610 160 800 280V340H0Z"/></g><path fill="#292d2c" d="M0 310Q160 270 320 320T800 285V340H0Z"/><g stroke="#292d2c" strokeWidth="5" fill="none"><path d="M700 305Q675 230 690 150M688 210L630 175M688 185L740 145"/></g><g fill="#a33c32" className="yad-tree">{Array.from({length:24},(_,i)=><ellipse key={i} cx={630+(i*37)%120} cy={140+(i*19)%55} rx="13" ry="7"/>)}</g><g className="yad-companion" transform="translate(480 170)"><g><ellipse cx="0" cy="0" rx="38" ry="29" fill="#f7f4e9" stroke="#252927" strokeWidth="3"/><rect x="-27" y="-15" width="54" height="28" rx="14" fill="#252927"/><g fill={awake?'#e7a58d':'#fff'} className="yad-eyes"><circle cx="-11" cy="0" r="4"/><circle cx="11" cy="0" r="4"/></g><path d="M-18 25L-12 37M18 25L12 37" stroke="#252927" strokeWidth="5" strokeLinecap="round"/></g></g>{Array.from({length:12},(_,i)=><ellipse className="yad-leaf" key={i} cx={i*71%800} cy={i*43%250} rx="4" ry="2" fill="#a33c32" style={{animationDelay:-i*.7+'s'}}/>)}</svg></section>}
+import { useEffect, useRef, useState } from 'react';
+import { asset } from '../data/assets';
+import './landscape.css';
+
+export default function LivingLandscape() {
+  const panel = useRef<HTMLElement>(null);
+  const [greeted, setGreeted] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!panel.current) return;
+    const visibility = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    visibility.observe(panel.current);
+    return () => visibility.disconnect();
+  }, []);
+
+  return <section className="field-notes" ref={panel} data-playing={visible && !paused} data-greeted={greeted}
+    aria-labelledby="field-notes-title"
+    onPointerMove={event => {
+      if (event.pointerType === 'touch' || paused) return;
+      const bounds = event.currentTarget.getBoundingClientRect();
+      event.currentTarget.style.setProperty('--scene-x', `${((event.clientX - bounds.left) / bounds.width - .5) * 12}px`);
+    }}
+    onPointerLeave={event => event.currentTarget.style.removeProperty('--scene-x')}>
+    <picture className="field-notes-land">
+      <source media="(max-width: 700px)" srcSet={asset('art/field-notes-mountains-small.webp')} />
+      <img src={asset('art/field-notes-mountains.webp')} alt="" loading="lazy" decoding="async" width="1536" height="1024" />
+    </picture>
+    <div className="field-notes-mist" aria-hidden="true" />
+    <div className="field-notes-copy">
+      <div className="field-notes-kicker">Field notes</div>
+      <h2 id="field-notes-title">A moment in the mountains</h2>
+      <p role="status">{greeted ? 'The naturalist looks up from their notebook.' : 'A naturalist rests above the valley.'}</p>
+      <div className="field-notes-controls">
+        <button type="button" className="impact-action" aria-pressed={greeted} onClick={() => setGreeted(value => !value)}>
+          {greeted ? 'Take a quiet moment' : 'Greet the naturalist'}
+        </button>
+        <button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+          {paused ? 'Resume scene' : 'Pause scene'}
+        </button>
+      </div>
+    </div>
+    <div className="field-notes-figure" aria-hidden="true">
+      <div className="field-notes-breath">
+        <img src={asset('art/field-notes-naturalist.webp')} alt="" width="550" height="602" loading="lazy" decoding="async" />
+        <i className="field-notes-eye field-notes-eye-near" />
+        <i className="field-notes-eye field-notes-eye-far" />
+      </div>
+    </div>
+    <div className="field-notes-wind" aria-hidden="true"><i /><i /><i /><i /></div>
+  </section>;
+}
