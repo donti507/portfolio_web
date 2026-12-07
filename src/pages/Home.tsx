@@ -18,7 +18,7 @@ export default function Home() {
     <section className="grid items-center gap-8 md:grid-cols-[.9fr_1.1fr]">
       <div className="space-y-5">
         <p className={label}>{person.name} · Wrocław</p>
-        <h1 className="yad-title">Understanding <em>intelligence.</em></h1>
+        <h1 className="yad-title yad-kinetic" aria-label="Understanding intelligence."><span aria-hidden="true">{Array.from("Understanding").map((c,i)=><span key={i}>{c}</span>)}</span>{" "}<em aria-hidden="true">{Array.from("intelligence.").map((c,i)=><span key={i}>{c}</span>)}</em></h1>
         <p className="max-w-3xl text-muted">{home.heroBody}</p>
         <div className="flex flex-wrap gap-2">
           <Button href={person.links.arxiv} variant="primary">Read the preprint</Button>
