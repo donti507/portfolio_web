@@ -8,3 +8,7 @@
 .fly-preference select{font:inherit;color:inherit;background:var(--color-surface);border:1px solid var(--color-line);padding:.35rem .5rem;border-radius:4px}
 .fly-preference small{font-size:.7rem}
 @media(prefers-reduced-motion:reduce){.yad-live-fly .fly-wing{animation:none!important}}
+
+.yad-live-fly{transform:translate3d(calc(100vw - 42px),35vh,0)}
+.fly-preference{position:fixed;right:12px;bottom:12px;z-index:19;padding:.35rem .55rem;background:var(--color-surface,#faf8f2);border:1px solid var(--color-line,#c9c4b8);border-radius:4px;box-shadow:0 2px 8px #0001;max-width:calc(100vw - 24px)}
+.fly-preference select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
