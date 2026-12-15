@@ -45,14 +45,14 @@ export default function FlyCompanion() {
       const dt = last ? Math.min((now-last)/1000,.05) : .016; last = now;
       const calm = /research|cv|about|contact/.test(route.current);
       const chess = /chessfly/.test(route.current);
-      const resting = now-lastInput > 22000 || Math.floor(elapsed/12)%3===2;
+      const resting = now-lastInput > 22000 || Math.floor(now/12000)%3===2;
       const active = reaction.current > now;
       elapsed += dt * (resting ? 0 : calm ? .45 : active ? 1.65 : 1);
       const w = innerWidth, h = innerHeight;
       const left = Math.floor(elapsed/12)%2===0;
       const margin = w < 600 ? 13 : 23;
       const tx = (left ? margin : w-margin-25) + (resting ? 0 : Math.sin(elapsed*1.7)*(w<600?3:8));
-      const ty = Math.max(105, Math.min(h-105, h*(chess?.48:.43) + Math.sin(elapsed*.7)*h*.19 + (active?Math.sin(elapsed*6)*12:0)));
+      const ty = Math.max(105, Math.min(h-105, h*(chess ? .48 : .43) + Math.sin(elapsed*.7)*h*.19 + (active?Math.sin(elapsed*6)*12:0)));
       if(!p.ready){p.x=tx;p.y=ty;p.ready=true;}
       // Use edge corridors only; crossing the viewport is intentionally avoided.
       if(Math.abs(tx-p.x)>w*.5)p.x=tx;
