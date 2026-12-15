@@ -1,0 +1,10 @@
+.yad-live-fly{position:fixed;left:0;top:0;z-index:18;pointer-events:none;transform:translate3d(12px,35vh,0);will-change:transform;filter:drop-shadow(0 1px 2px #0005)}
+.yad-live-fly svg{display:block;overflow:visible}
+.fly-wing{transform-box:fill-box;transform-origin:center}
+.yad-live-fly[data-moving=true]:not([data-resting=true]) .fly-wing{animation:yad-wing .13s ease-in-out infinite alternate}
+.yad-live-fly[data-moving=true]:not([data-resting=true]) .fly-wing-right{animation-direction:alternate-reverse}
+@keyframes yad-wing{from{scale:.72 1}to{scale:1 .72}}
+.fly-preference{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.75rem;color:var(--color-muted);padding:.5rem 0}
+.fly-preference select{font:inherit;color:inherit;background:var(--color-surface);border:1px solid var(--color-line);padding:.35rem .5rem;border-radius:4px}
+.fly-preference small{font-size:.7rem}
+@media(prefers-reduced-motion:reduce){.yad-live-fly .fly-wing{animation:none!important}}
