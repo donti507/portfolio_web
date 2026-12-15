@@ -7,6 +7,7 @@ import tracks from '../data/music.json';
 import { youtubeTracks } from "../data/youtube-music";
 
 import { useExperience } from './ExperienceMode';
+import FlyCompanion from './FlyCompanion';
 
 const MusicPlayer = lazy(() => import('./MusicPlayer'));
 
@@ -86,6 +87,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <a href={person.links.github}>GitHub</a><a href={person.links.scholar}>Google Scholar</a>
             <a href={person.links.linkedin}>LinkedIn</a><a href={person.links.arxiv}>arXiv</a><a href={email}>Email</a>{cv && <a href={cv}>CV PDF</a>}
           </div>
+          <FlyCompanion />
           <p className="mt-4 font-mono text-xs text-muted">© 2026 {person.name} · Code MIT</p>
         </div>
       </div>
