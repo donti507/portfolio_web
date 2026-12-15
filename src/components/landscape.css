@@ -64,3 +64,9 @@
 @media (max-width: 700px) {
   .field-notes-canopy { background-position: 64% center; background-image: url("../../public/art/field-notes-mountains-small.webp"); }
 }
+
+.field-notes-controls .pavilion-play,.field-notes-controls .pavilion-study{display:inline-flex;align-items:center;padding:.65rem .85rem;border:1px solid #6b7768;color:#27372e;background:#f4efe4;text-decoration:none;font-size:.8rem;transition:transform .2s,background .2s}
+.field-notes-controls .pavilion-play{background:#30483b;color:#fff8e9}
+.field-notes-controls a:hover{transform:translateY(-2px)}
+.field-notes-controls a:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.field-notes-controls a{transition:none;transform:none!important}}
