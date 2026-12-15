@@ -49,13 +49,13 @@ export default function FlyCompanion() {
       const active = reaction.current > now;
       elapsed += dt * (resting ? 0 : calm ? .45 : active ? 1.65 : 1);
       const w = innerWidth, h = innerHeight;
-      const left = Math.floor(elapsed/12)%2===0;
+      const left = false;
       const margin = w < 600 ? 13 : 23;
       const tx = (left ? margin : w-margin-25) + (resting ? 0 : Math.sin(elapsed*1.7)*(w<600?3:8));
       const ty = Math.max(105, Math.min(h-105, h*(chess ? .48 : .43) + Math.sin(elapsed*.7)*h*.19 + (active?Math.sin(elapsed*6)*12:0)));
       if(!p.ready){p.x=tx;p.y=ty;p.ready=true;}
       // Use edge corridors only; crossing the viewport is intentionally avoided.
-      if(Math.abs(tx-p.x)>w*.5)p.x=tx;
+      if(p.x<0||p.x>w-25)p.x=tx;
       const dx=tx-p.x,dy=ty-p.y,k=1-Math.exp(-dt*3);
       p.x+=dx*k;p.y+=dy*k;
       el.style.transform = 'translate3d('+p.x+'px,'+p.y+'px,0) rotate('+Math.max(-25,Math.min(25,dy*.35))+'deg)';
