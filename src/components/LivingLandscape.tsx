@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { asset } from '../data/assets';
 import './landscape.css';
 
@@ -32,12 +33,14 @@ export default function LivingLandscape() {
     <div className="field-notes-clouds" aria-hidden="true"><i /><i /></div>
     <div className="field-notes-canopy" aria-hidden="true" />
     <div className="field-notes-copy">
-      <div className="field-notes-kicker">Field notes</div>
-      <h2 id="field-notes-title">A moment in the mountains</h2>
-      <p role="status">{greeted ? 'The naturalist looks up from their notebook.' : 'A naturalist rests above the valley.'}</p>
+      <div className="field-notes-kicker">ChessFly · Field experiment</div>
+      <h2 id="field-notes-title">The anatomy of a decision</h2>
+      <p role="status">{greeted ? 'A fly-inspired circuit was trained to predict legal chess moves. Its wiring is the experimental variable.' : 'What happens when a circuit specialized for navigation is asked to learn chess?'}</p>
       <div className="field-notes-controls">
+        <a className="pavilion-play impact-action" href="https://claude.ai/artifact/8gRB5DUGNV5WrG3kmYfL8s" target="_blank" rel="noopener noreferrer">Open original chess demo ↗</a>
+        <Link className="pavilion-study" to="/projects/chessfly">Explore circuit evidence</Link>
         <button type="button" className="impact-action" aria-pressed={greeted} onClick={() => setGreeted(value => !value)}>
-          {greeted ? 'Take a quiet moment' : 'Greet the naturalist'}
+          {greeted ? 'Close the research note' : 'Why chess?'}
         </button>
         <button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
           {paused ? 'Resume scene' : 'Pause scene'}
