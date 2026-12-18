@@ -9,6 +9,7 @@ import ResearchEvidence from '../components/ResearchEvidence';
 import ResearchExhibit from '../components/ResearchExhibit';
 import "./projects-visual.css";
 import NotFound from './NotFound';
+import NeuroOSFeatured from '../components/NeuroOSFeatured';
 
 function fromProject(project: Project): DeepProject {
   const sections: DeepProject['sections'] = [
@@ -36,6 +37,7 @@ export default function ProjectDetail() {
     document.title = `${project?.shortTitle ?? 'Page not found'} · ${person.name}`;
   }, [project]);
   if (!project) return <NotFound />;
+  if (project.slug === 'neuroos') return <div data-project="neuroos"><NeuroOSFeatured /></div>;
   const index = publishedProjects.indexOf(project);
   return <div data-project={project.slug}><DeepDetail project={project} content={deepProjects[project.slug] ?? fromProject(project)}
     exhibit={<><ResearchExhibit key={project.slug} slug={project.slug} /><ResearchEvidence slug={project.slug} /></>}
