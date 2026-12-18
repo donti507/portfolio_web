@@ -19,9 +19,9 @@ const links = [
 const tags = ['Python', 'Computational neuroscience', 'Connectomics', 'Reproducibility', '3D visualization'];
 
 export function NeuroOSCard() {
-  return <Link to="/projects/neuroos" className="group mb-6 grid min-w-0 items-center gap-5 rounded-xl border border-coral/50 p-4 md:grid-cols-[minmax(0,45%)_minmax(0,1fr)] sm:p-6" data-neuroos-card>
-    <div className="w-full max-w-[520px] overflow-hidden rounded-xl"><VideoThumbnail id="KLvC0Ma4xqQ" alt="NeuroOS teaser thumbnail" eager /></div>
-    <div className="min-w-0 space-y-3">
+  return <Link to="/projects/neuroos" className="group neuroos-home-card mb-6 rounded-xl border border-coral/50 p-4 sm:p-6" data-neuroos-card>
+    <div className="neuroos-home-thumbnail overflow-hidden rounded-xl"><VideoThumbnail id="KLvC0Ma4xqQ" alt="NeuroOS teaser thumbnail" eager /></div>
+    <div className="neuroos-home-copy min-w-0 space-y-3">
       <p className="text-sm font-semibold text-coral">Featured project</p>
       <h3 className="break-words text-xl sm:text-2xl">{title}</h3>
       <p>{pitch}</p>
