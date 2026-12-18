@@ -7,6 +7,7 @@ import { useExperience } from '../components/ExperienceMode';
 import { projectBySlug } from '../data/catalog';
 import { home, person, education, publications } from '../data/site';
 import './home.css';
+import { NeuroOSCard } from '../components/NeuroOSFeatured';
 
 const FlyAnatomy = lazy(() => import('../components/anatomy/FlyAnatomy'));
 const LivingLandscape = lazy(() => import('../components/LivingLandscape'));
@@ -58,7 +59,8 @@ export default function Home() {
         <h2>Selected research</h2>
         <Link to="/projects" className="home-link">All projects <ArrowRight size={16} /></Link>
       </div>
-      {featured.map(project => <Link className="home-research-row" key={project.slug} to={`/projects/${project.slug}`}>
+      <NeuroOSCard />
+      {featured.filter(project => project.slug !== 'neuroos').map(project => <Link className="home-research-row" key={project.slug} to={`/projects/${project.slug}`}>
         <h3>{project.shortTitle || project.title}</h3>
         <ArrowUpRight size={22} />
       </Link>)}
