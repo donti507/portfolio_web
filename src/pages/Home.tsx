@@ -1,5 +1,5 @@
 import { lazy, Suspense, type CSSProperties } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button, CitationCard, Figure } from '../components/ui';
 import { cv } from '../components/Shell';
@@ -8,6 +8,7 @@ import { projectBySlug } from '../data/catalog';
 import { home, person, education, publications } from '../data/site';
 import './home.css';
 import { NeuroOSCard } from '../components/NeuroOSFeatured';
+import { cyberVideoId, videoThumbnail } from '../components/VideoFacade';
 
 const FlyAnatomy = lazy(() => import('../components/anatomy/FlyAnatomy'));
 const LivingLandscape = lazy(() => import('../components/LivingLandscape'));
@@ -61,7 +62,11 @@ export default function Home() {
       </div>
       <NeuroOSCard />
       {featured.filter(project => project.slug !== 'neuroos').map(project => <Link className="home-research-row" key={project.slug} to={`/projects/${project.slug}`}>
-        <h3>{project.shortTitle || project.title}</h3>
+        {project.slug === 'cyber-defense-generalization' && <span className="relative block w-24 shrink-0 overflow-hidden rounded-md bg-black sm:w-40" data-cyber-card>
+          <img src={videoThumbnail(cyberVideoId)} alt="" loading="lazy" className="block aspect-video w-full object-cover" />
+          <span className="absolute inset-0 grid place-items-center"><span className="rounded-full bg-black/80 p-2 text-white"><Play size={16} fill="currentColor" aria-hidden="true" /></span></span>
+        </span>}
+        <h3 className={project.slug === 'cyber-defense-generalization' ? 'min-w-0 flex-1' : undefined}>{project.shortTitle || project.title}</h3>
         <ArrowUpRight size={22} />
       </Link>)}
     </section>
