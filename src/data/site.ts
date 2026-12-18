@@ -121,6 +121,7 @@ export const experience = [
 ];
 
 export const certifications = [
+  { title: 'Google Cloud Champion — European University Challenge (Top 50)', issuer: 'Google Cloud', date: 'Jul 2026', group: 'Competitions' },
   { title: 'Get Started with Pub/Sub Skill Badge', issuer: 'Google Cloud', date: 'May 2026', group: 'Cloud & systems' },
   { title: 'Financial Markets', issuer: 'Yale University (Coursera)', date: 'May 2026', group: 'Other' },
   { title: 'CS50x Puzzle Day 2026', issuer: 'Harvard University', date: 'Apr 2026', group: 'Competitions' },
