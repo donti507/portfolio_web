@@ -1,8 +1,9 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
-export const thumbnail = 'https://i.ytimg.com/vi/KLvC0Ma4xqQ/hqdefault.jpg';
+import VideoFacade, { videoThumbnail } from './VideoFacade';
+
+export const thumbnail = videoThumbnail('KLvC0Ma4xqQ');
 const title = 'NeuroOS — robustness reports for connectome-constrained models';
 const pitch = 'Change the connectome. Does the prediction survive?';
 const highlights = [
@@ -30,15 +31,8 @@ export function NeuroOSCard() {
 }
 
 export default function NeuroOSFeatured() {
-  const [playing, setPlaying] = useState(false);
   return <article className="mx-auto max-w-5xl space-y-6" data-neuroos-featured>
-    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
-      {playing ? <iframe className="absolute inset-0 h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/KLvC0Ma4xqQ?autoplay=1" title="NeuroOS teaser" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen ref={node => { node?.focus(); }} /> :
-        <button type="button" aria-label="Play NeuroOS teaser" onClick={() => setPlaying(true)} className="absolute inset-0 h-full w-full cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
-          <img src={thumbnail} alt="" loading="lazy" className="h-full w-full object-cover" />
-          <span className="absolute inset-0 grid place-items-center"><span className="rounded-full bg-black/80 p-5 text-white"><Play size={32} fill="currentColor" aria-hidden="true" /></span></span>
-        </button>}
-    </div>
+    <VideoFacade id="KLvC0Ma4xqQ" title="NeuroOS teaser" playLabel="Play NeuroOS teaser" />
     <h1 className="text-3xl sm:text-5xl break-words">{title}</h1>
     <p className="text-xl">{pitch}</p>
     <ul className="list-disc space-y-3 pl-5 break-words">{highlights.map(line => <li key={line}>{line}</li>)}</ul>

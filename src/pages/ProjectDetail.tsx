@@ -10,6 +10,7 @@ import ResearchExhibit from '../components/ResearchExhibit';
 import "./projects-visual.css";
 import NotFound from './NotFound';
 import NeuroOSFeatured from '../components/NeuroOSFeatured';
+import VideoFacade, { cyberVideoId } from '../components/VideoFacade';
 
 function fromProject(project: Project): DeepProject {
   const sections: DeepProject['sections'] = [
@@ -40,6 +41,6 @@ export default function ProjectDetail() {
   if (project.slug === 'neuroos') return <div data-project="neuroos"><NeuroOSFeatured /></div>;
   const index = publishedProjects.indexOf(project);
   return <div data-project={project.slug}><DeepDetail project={project} content={deepProjects[project.slug] ?? fromProject(project)}
-    exhibit={<><ResearchExhibit key={project.slug} slug={project.slug} /><ResearchEvidence slug={project.slug} /></>}
+    exhibit={<>{project.slug === 'cyber-defense-generalization' && <section aria-label="Cyber project video" data-cyber-video><VideoFacade id={cyberVideoId} title={project.title} playLabel="Play cyber project video" /></section>}<ResearchExhibit key={project.slug} slug={project.slug} /><ResearchEvidence slug={project.slug} /></>}
     previous={publishedProjects[index - 1]} next={publishedProjects[index + 1]} /></div>;
 }
