@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
-import VideoFacade, { videoThumbnail } from './VideoFacade';
+import VideoFacade, { VideoThumbnail, videoThumbnail } from './VideoFacade';
 
 export const thumbnail = videoThumbnail('KLvC0Ma4xqQ');
 const title = 'NeuroOS — robustness reports for connectome-constrained models';
@@ -19,13 +19,14 @@ const links = [
 const tags = ['Python', 'Computational neuroscience', 'Connectomics', 'Reproducibility', '3D visualization'];
 
 export function NeuroOSCard() {
-  return <Link to="/projects/neuroos" className="group block overflow-hidden rounded-xl border border-line mb-6" data-neuroos-card>
-    <img src={thumbnail} alt="NeuroOS teaser thumbnail" loading="lazy" className="block aspect-video w-full object-cover" />
-    <div className="p-5 sm:p-8 space-y-3">
-      <p className="text-sm text-muted">Featured project</p>
-      <h3 className="text-2xl sm:text-3xl">{title}</h3>
+  return <Link to="/projects/neuroos" className="group mb-6 grid min-w-0 items-center gap-5 rounded-xl border border-coral/50 p-4 md:grid-cols-[minmax(0,45%)_minmax(0,1fr)] sm:p-6" data-neuroos-card>
+    <div className="w-full max-w-[520px] overflow-hidden rounded-xl"><VideoThumbnail id="KLvC0Ma4xqQ" alt="NeuroOS teaser thumbnail" eager /></div>
+    <div className="min-w-0 space-y-3">
+      <p className="text-sm font-semibold text-coral">Featured project</p>
+      <h3 className="break-words text-xl sm:text-2xl">{title}</h3>
       <p>{pitch}</p>
-      <span className="home-link">Explore NeuroOS <ArrowUpRight size={18} /></span>
+      <ul className="list-disc space-y-1 pl-5 text-sm text-muted">{highlights.map(line => <li key={line}>{line}</li>)}</ul>
+      <span className="home-link inline-flex rounded-md border border-line px-3 py-2">Explore NeuroOS <ArrowUpRight size={18} /></span>
     </div>
   </Link>;
 }
