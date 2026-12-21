@@ -39,5 +39,9 @@ export default function NeuroOSFeatured() {
     <ul className="list-disc space-y-3 pl-5 break-words">{highlights.map(line => <li key={line}>{line}</li>)}</ul>
     <div className="flex flex-wrap gap-3">{links.map(([label, url]) => <a key={label} href={url} className="inline-flex items-center gap-2 rounded-md border border-line px-4 py-3 hover:underline">{label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div>
     <div className="flex flex-wrap gap-2" aria-label="Project tags">{tags.map(tag => <span key={tag} className="rounded-full border border-line px-3 py-1 text-sm text-muted">{tag}</span>)}</div>
+    <section className="mx-auto max-w-[880px] space-y-3 border-t border-line pt-6" aria-labelledby="neuroos-part-four">
+      <h2 id="neuroos-part-four" className="text-xl sm:text-2xl">NeuroOS — Part 4</h2>
+      <VideoFacade id="qzM29MMnXgY" title="NeuroOS — Part 4" playLabel="Play NeuroOS Part 4" />
+    </section>
   </article>;
 }
